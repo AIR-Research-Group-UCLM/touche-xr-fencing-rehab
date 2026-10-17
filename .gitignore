@@ -106,6 +106,9 @@ InitTestScene*.unity*
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
 
+# SLNX files
+*.slnx
+
 # Unnecessary folders
 /[Aa]ssets/_Recovery/
 /.utmp/
