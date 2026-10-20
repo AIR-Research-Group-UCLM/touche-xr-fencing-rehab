@@ -13,7 +13,7 @@ public class DataLogger : MonoBehaviour
     public Transform rightHandAnchor; 
 
     [Header("Configuration")]
-    public float recordFrequency = 10f; 
+    public float recordFrequency = 30f;
 
     private string filePath;
     private StreamWriter writer;

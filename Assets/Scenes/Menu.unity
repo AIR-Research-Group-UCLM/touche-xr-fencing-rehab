@@ -1926,7 +1926,7 @@ MonoBehaviour:
   gameInfoScreen: {fileID: 1696956429}
   gameInfoText: {fileID: 1458012260}
   timeToExit: 2
-  maxGameTime: 120
+  maxGameTime: 60
 --- !u!4 &184690349
 Transform:
   m_ObjectHideFlags: 0
@@ -23984,7 +23984,7 @@ MonoBehaviour:
   headAnchor: {fileID: 1333925314}
   leftHandAnchor: {fileID: 1179358871}
   rightHandAnchor: {fileID: 75761904}
-  recordFrequency: 10
+  recordFrequency: 30
 --- !u!4 &2104407438
 Transform:
   m_ObjectHideFlags: 0

@@ -27,7 +27,7 @@ public class GameManager : MonoBehaviour
     private float buttonTimer = 0f;
 
     [Header("Game Timer")]
-    public float maxGameTime = 120f;
+    public float maxGameTime = 60f;
     private float currentGameTime = 0f;
     private float timeWhenGoalReached = -1f;
     private bool isGameTimerActive = false;
@@ -240,21 +240,21 @@ public class GameManager : MonoBehaviour
 
         if (currentGame == balloonGame)
         {
-            if (diff == DifficultyLevel.Easy) return 20;
-            if (diff == DifficultyLevel.Medium) return 40;
-            return 80;
+            if (diff == DifficultyLevel.Easy) return 10;
+            if (diff == DifficultyLevel.Medium) return 20;
+            return 40;
         }
         else if (currentGame == ringGame)
         {
-            if (diff == DifficultyLevel.Easy) return 15;
-            if (diff == DifficultyLevel.Medium) return 25;
-            return 40;
+            if (diff == DifficultyLevel.Easy) return 10;
+            if (diff == DifficultyLevel.Medium) return 15;
+            return 20;
         }
         else if (currentGame == ringCatchGame)
         {
-            if (diff == DifficultyLevel.Easy) return 20;
-            if (diff == DifficultyLevel.Medium) return 40;
-            return 60;
+            if (diff == DifficultyLevel.Easy) return 5;
+            if (diff == DifficultyLevel.Medium) return 15;
+            return 25;
         }
         
         return 0;
