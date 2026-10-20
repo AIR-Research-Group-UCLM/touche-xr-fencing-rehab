@@ -1,9 +1,16 @@
 using UnityEngine;
 using System.Collections;
 
+public enum DominantHand { Right, Left }
+
 public class HapticManager : MonoBehaviour
 {
     public static HapticManager instance;
+
+    [Header("Dominant Hand")]
+    public DominantHand dominantHand = DominantHand.Right;
+    public GameObject rightHandObject;
+    public GameObject leftHandObject;
 
     void Awake()
     {
@@ -11,12 +18,41 @@ public class HapticManager : MonoBehaviour
         else Destroy(gameObject);
     }
 
-    // frequency: velocidad de vibración (0 a 1)
-    // amplitude: fuerza de la vibración (0 a 1)
-    // duration: tiempo en segundos
-    // controller: qué mando vibra (RTouch o LTouch)
-    public void TriggerVibration(float frequency, float amplitude, float duration, OVRInput.Controller controller = OVRInput.Controller.RTouch)
+    void Start()
     {
+        ApplyDominantHandVisibility();
+    }
+
+    public void SetDominantHand(DominantHand hand)
+    {
+        dominantHand = hand;
+        ApplyDominantHandVisibility();
+        Debug.Log($"[HapticManager] Dominant hand set to: {dominantHand}");
+    }
+
+    public void ApplyDominantHandVisibility()
+    {
+        if (dominantHand == DominantHand.Right)
+        {
+            if (rightHandObject != null) rightHandObject.SetActive(true);
+            if (leftHandObject != null) leftHandObject.SetActive(false);
+        }
+        else if (dominantHand == DominantHand.Left)
+        {
+            if (leftHandObject != null) leftHandObject.SetActive(true);
+            if (rightHandObject != null) rightHandObject.SetActive(false);
+        }
+    }
+
+    public void TriggerVibration(float frequency, float amplitude, float duration, OVRInput.Controller controller = OVRInput.Controller.None)
+    {
+        if (controller == OVRInput.Controller.None)
+        {
+            controller = (dominantHand == DominantHand.Right) 
+                ? OVRInput.Controller.RTouch 
+                : OVRInput.Controller.LTouch;
+        }
+
         StartCoroutine(VibrationRoutine(frequency, amplitude, duration, controller));
     }
 

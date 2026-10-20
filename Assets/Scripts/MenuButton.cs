@@ -3,7 +3,8 @@ using UnityEngine.SceneManagement;
 using TMPro;
 using System.Collections;
 
-public enum MenuButtonAction { StartGame, NavigateMenu, ToggleMR, ToggleMusic, SetDifficulty, LoadScene }
+public enum MenuButtonAction { StartGame, NavigateMenu, ToggleMR, ToggleMusic, SetDifficulty, LoadScene, SetDominantHand }
+
 
 public class MenuButton : MonoBehaviour
 {
@@ -23,6 +24,9 @@ public class MenuButton : MonoBehaviour
 
     [Header("LoadScene options")]
     public string sceneToLoad;
+
+    [Header("SetDominantHand options")]
+    public DominantHand handToSet = DominantHand.Right;
 
     [Header("Activation")]
     public string activatorTag = "Sword";
@@ -161,6 +165,16 @@ public class MenuButton : MonoBehaviour
                 {
                     SceneManager.LoadScene(sceneToLoad);
                 }
+                break;
+
+            case MenuButtonAction.SetDominantHand:
+                if (HapticManager.instance != null)
+                {
+                    HapticManager.instance.SetDominantHand(handToSet);
+                }
+
+                if (currentMenu != null) currentMenu.SetActive(false);
+                if (targetMenu != null) targetMenu.SetActive(true);
                 break;
         }
 
