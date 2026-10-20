@@ -32,7 +32,8 @@ public class DataLogger : MonoBehaviour
         string folderPath = RecordsPaths.Minigames;
 
         string timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
-        filePath = Path.Combine(folderPath, $"Cinematica_{modeName}_{timestamp}.csv");
+        string dominantHand = HapticManager.instance.dominantHand == DominantHand.Right ? "Right" : "Left";
+        filePath = Path.Combine(folderPath, $"Kinematics_{modeName}_{timestamp}_{dominantHand}.csv");
         
         writer = new StreamWriter(filePath, false);
         writer.WriteLine("Time,HeadPosX,HeadPosY,HeadPosZ,HeadRotX,HeadRotY,HeadRotZ,LeftHandPosX,LeftHandPosY,LeftHandPosZ,LeftHandRotX,LeftHandRotY,LeftHandRotZ,RightHandPosX,RightHandPosY,RightHandPosZ,RightHandRotX,RightHandRotY,RightHandRotZ");
