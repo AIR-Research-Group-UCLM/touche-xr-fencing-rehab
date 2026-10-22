@@ -125,6 +125,11 @@ public class BalloonSpawner : MonoBehaviour
             {
                 GameObject newObject = Instantiate(balloonPrefab, spawnPosition, balloonPrefab.transform.rotation);
                 newObject.GetComponent<FloatingBalloon>().direction = Vector3.up;
+
+                if (BalloonMetricsTracker.instance != null)
+                {
+                    BalloonMetricsTracker.instance.OnBalloonSpawned();
+                }
             }
             yield return new WaitForSeconds(timeBetweenSpawns);
         }

@@ -107,9 +107,8 @@ public class GameManager : MonoBehaviour
 
         ScoreManager.instance.ToggleScoreDisplay(option != "recordGhost");
         ScoreManager.instance.ToggleStateDisplay(option == "balloons" || option == "recordGhost" || option == "playGhost");
-        DataLogger.instance.StartLogging(option);
 
-        // Assign and start the specific mini-game
+        // Assign the specific mini-game
         if (option == "ringCatch")
         {
             currentGame = ringCatchGame;
@@ -130,6 +129,9 @@ public class GameManager : MonoBehaviour
         {
             currentGame = ghostPlayer;
         }
+
+        IGameMetricsTracker tracker = (currentGame != null) ? currentGame.MetricsTracker : null;
+        DataLogger.instance.StartLogging(option, tracker);
 
         if (AudioManager.instance != null)
         {
@@ -232,7 +234,7 @@ public class GameManager : MonoBehaviour
         ReturnToMenu("info");
     }
 
-    private int GetRequiredScore()
+    public int GetRequiredScore()
     {
         if (DifficultyManager.instance == null) return 0;
         
@@ -258,5 +260,12 @@ public class GameManager : MonoBehaviour
         }
         
         return 0;
+    }
+
+    public bool IsObjectiveCompleted()
+    {
+        int required = GetRequiredScore();
+        if (required <= 0 || ScoreManager.instance == null) return false;
+        return ScoreManager.instance.GetScore() >= required;
     }
 }

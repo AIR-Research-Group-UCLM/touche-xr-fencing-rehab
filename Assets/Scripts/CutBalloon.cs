@@ -15,9 +15,17 @@ public class CutBalloon : MonoBehaviour
     [Header("Visuals")]
     public GameObject explosionPrefab;
     
+    private float disarmTime = -1f;
+
     void Start()
     {
         audioSource = GetComponent<AudioSource>();
+        if (playerHead == null)
+        {
+            GameObject g = GameObject.Find("CenterEyeAnchor");
+            if (g != null) playerHead = g.transform;
+            else if (Camera.main != null) playerHead = Camera.main.transform;
+        }
     }
 
     void Update()
@@ -29,6 +37,9 @@ public class CutBalloon : MonoBehaviour
             if (distance <= recoveryDistance)
             {
                 isArmed = true; 
+                float reloadDuration = (disarmTime > 0f) ? (Time.time - disarmTime) : 0f;
+                disarmTime = -1f;
+
                 ScoreManager.instance.ChangeState("Loaded", Color.green);
                 
                 if (audioSource != null && readySound != null)
@@ -36,6 +47,11 @@ public class CutBalloon : MonoBehaviour
                     audioSource.PlayOneShot(readySound);
                 }
                 HapticManager.instance.TriggerVibration(0.3f, 0.5f, 0.2f, swordController);
+
+                if (BalloonMetricsTracker.instance != null)
+                {
+                    BalloonMetricsTracker.instance.OnWeaponReloaded(reloadDuration);
+                }
             }
         }
     }
@@ -56,7 +72,16 @@ public class CutBalloon : MonoBehaviour
             Destroy(other.gameObject);
             ScoreManager.instance.AddPoint();
             ScoreManager.instance.ChangeState("Unloaded", Color.red);
+            
+            disarmTime = Time.time;
             isArmed = false;
+
+            if (BalloonMetricsTracker.instance != null)
+            {
+                BalloonMetricsTracker.instance.OnBalloonHit();
+                BalloonMetricsTracker.instance.OnWeaponDisarmed();
+            }
+
             HapticManager.instance.TriggerVibration(1f, 1f, 0.1f, swordController);
         }
     }
@@ -64,5 +89,10 @@ public class CutBalloon : MonoBehaviour
     public void ResetWeapon()
     {
         isArmed = true;
+        disarmTime = -1f;
+        if (BalloonMetricsTracker.instance != null)
+        {
+            BalloonMetricsTracker.instance.ResetWeaponState();
+        }
     }
 }

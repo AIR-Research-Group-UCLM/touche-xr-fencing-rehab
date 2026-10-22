@@ -8,8 +8,12 @@ public class FloatingBalloon : MonoBehaviour
     public bool stopAtHeight = false;
     public float targetHeight = 1.4f;
 
+    private bool isDestroyed = false;
+
     void Update()
     {
+        if (isDestroyed) return;
+
         if (stopAtHeight && transform.position.y >= targetHeight)
         {
             return; 
@@ -19,6 +23,11 @@ public class FloatingBalloon : MonoBehaviour
 
         if (transform.position.y > 4f || transform.position.z < -2f)
         {
+            isDestroyed = true;
+            if (BalloonMetricsTracker.instance != null)
+            {
+                BalloonMetricsTracker.instance.OnBalloonMissed();
+            }
             Destroy(gameObject);
         }
     }
