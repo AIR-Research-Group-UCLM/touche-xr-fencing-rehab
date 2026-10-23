@@ -231,6 +231,23 @@
 
             <h4>Goal</h4>
             <p>Indicates whether the score goal set for the selected difficulty was reached.</p>
+
+            <h3 style="margin-top: 1.2rem; color: var(--accent-color); font-size: 1rem;">Rings Minigame</h3>
+            <h4>Real vs. Valid Spawned Rings</h4>
+            <p><strong>Real spawned rings:</strong> Total rings instantiated during the minigame.</p>
+            <p><strong>Valid spawned rings:</strong> Rings that reached a resolution (Hits + Misses), excluding rings in flight when session time ended.</p>
+
+            <h4>Hits & Misses</h4>
+            <p><strong>Hits:</strong> Rings successfully cut with the tip of the sword. <strong>Misses:</strong> Rings that passed behind the player (z &lt; -2.0 m) without being cut.</p>
+
+            <h4>Hit Rate (%)</h4>
+            <p>Accuracy percentage: (Hits / Valid Spawned Rings) * 100.</p>
+
+            <h4>Impact Offset (Precision)</h4>
+            <p>Radial error in meters (Euclidean distance between sword tip and exact ring center at the moment of impact). Calculates mean, median, and standard deviation for cut rings.</p>
+
+            <h4>Goal</h4>
+            <p>Indicates whether the score goal set for the selected difficulty was reached (Easy: 10, Medium: 15, High: 20 rings).</p>
         </div>
     </div>
 </body>

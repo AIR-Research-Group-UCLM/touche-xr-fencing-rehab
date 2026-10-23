@@ -165,6 +165,79 @@ export const METRIC_DEFINITIONS = [
         value: (m) => m.balloonsObjective
             ? `<span style="color: var(--accent-color);">Reached</span>`
             : `<span style="color: #f87171;">Not reached</span>`
+    },
+
+    // Rings
+    {
+        id: 'ringsReal',
+        block: 'game',
+        gameModes: ['Rings'],
+        label: 'Real spawned rings',
+        value: (m) => m.ringsReal !== undefined ? `${m.ringsReal}` : '-'
+    },
+    {
+        id: 'ringsValid',
+        block: 'game',
+        gameModes: ['Rings'],
+        label: 'Valid spawned rings',
+        value: (m) => m.ringsValid !== undefined ? `${m.ringsValid}` : '-'
+    },
+    {
+        id: 'ringsHit',
+        block: 'game',
+        gameModes: ['Rings'],
+        label: 'Hits',
+        value: (m) => m.ringsHit !== undefined ? `${m.ringsHit}` : '-'
+    },
+    {
+        id: 'ringsMissed',
+        block: 'game',
+        gameModes: ['Rings'],
+        label: 'Misses',
+        value: (m) => m.ringsMissed !== undefined ? `${m.ringsMissed}` : '-'
+    },
+    {
+        id: 'ringsHitRate',
+        block: 'game',
+        gameModes: ['Rings'],
+        label: 'Hit rate',
+        value: (m) => m.ringsHitRate !== undefined ? `${m.ringsHitRate.toFixed(1)}<span class="metric-unit">%</span>` : '-'
+    },
+    {
+        id: 'ringsAvgOffset',
+        block: 'game',
+        gameModes: ['Rings'],
+        label: 'Average impact offset',
+        value: (m) => (m.ringsAvgOffset !== null && m.ringsAvgOffset !== undefined)
+            ? `${m.ringsAvgOffset.toFixed(4)}<span class="metric-unit">m</span>`
+            : '-'
+    },
+    {
+        id: 'ringsMedianOffset',
+        block: 'game',
+        gameModes: ['Rings'],
+        label: 'Median impact offset',
+        value: (m) => (m.ringsMedianOffset !== null && m.ringsMedianOffset !== undefined)
+            ? `${m.ringsMedianOffset.toFixed(4)}<span class="metric-unit">m</span>`
+            : '-'
+    },
+    {
+        id: 'ringsStdOffset',
+        block: 'game',
+        gameModes: ['Rings'],
+        label: 'Offset standard deviation',
+        value: (m) => (m.ringsStdOffset !== null && m.ringsStdOffset !== undefined)
+            ? `±${m.ringsStdOffset.toFixed(4)}<span class="metric-unit">m</span>`
+            : '-'
+    },
+    {
+        id: 'ringsObjective',
+        block: 'game',
+        gameModes: ['Rings'],
+        label: 'Goal',
+        value: (m) => m.ringsObjective
+            ? `<span style="color: var(--accent-color);">Reached</span>`
+            : `<span style="color: #f87171;">Not reached</span>`
     }
 ];
 
