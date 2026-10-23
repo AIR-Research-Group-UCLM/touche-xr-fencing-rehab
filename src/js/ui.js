@@ -5,23 +5,23 @@ import { App } from './app.js';
 export const METRIC_BLOCKS = [
     {
         id: 'general',
-        title: 'Métricas Generales',
+        title: 'General Metrics',
         isAvailable: () => true
     },
     {
         id: 'effector',
-        title: () => AppState.currentView === 'head' ? 'Métricas Cabeza' : `Métricas ${AppState.handLabel.replace(/\b\w/g, c => c.toUpperCase())}`,
+        title: () => AppState.currentView === 'head' ? 'Head Metrics' : `${AppState.handLabel.replace(/\b\w/g, c => c.toUpperCase())} Metrics`,
         isAvailable: () => true
     },
     {
         id: 'game',
-        title: () => AppState.gameMode ? `Métricas: ${AppState.gameMode}` : 'Métricas del Juego',
+        title: () => AppState.gameMode ? `Game Metrics: ${AppState.gameMode}` : 'Game Metrics',
         isAvailable: () => Boolean(AppState.gameMode)
     }
 ];
 
 export const METRIC_DEFINITIONS = [
-    // --- 1. MÉTRICAS GENERALES (independientes de cabeza, mano y modos de juego) ---
+    // --- 1. GENERAL METRICS ---
     {
         id: 'headDisp',
         block: 'general',
@@ -41,7 +41,7 @@ export const METRIC_DEFINITIONS = [
         value: (m) => `${m.compRatio.toFixed(1)}<span class="metric-unit">%</span>`
     },
 
-    // --- 2. MÉTRICAS ESPECÍFICAS CABEZA / MANO ---
+    // --- 2. HEAD / HAND SPECIFIC METRICS ---
     {
         id: 'volume',
         block: 'effector',
@@ -91,10 +91,81 @@ export const METRIC_DEFINITIONS = [
         label: 'Velocity Peaks',
         value: (m) => `${m.velPeaks}`,
         targets: ['head', 'hand']
-    }
+    },
 
-    // --- 3. MÉTRICAS ESPECÍFICAS DEL JUEGO (Balloons, Rings, RingCatch, Training) ---
-    // Aquí se añadirán las métricas de cada juego que especificarás (block: 'game', gameModes: [...])
+    // --- 3. GAME SPECIFIC METRICS ---
+    // Balloons
+    {
+        id: 'balloonsReal',
+        block: 'game',
+        gameModes: ['Balloons'],
+        label: 'Real spawned balloons',
+        value: (m) => m.balloonsReal !== undefined ? `${m.balloonsReal}` : (m.balloonsTotal !== undefined ? `${m.balloonsTotal}` : '-')
+    },
+    {
+        id: 'balloonsValid',
+        block: 'game',
+        gameModes: ['Balloons'],
+        label: 'Valid spawned balloons',
+        value: (m) => m.balloonsValid !== undefined ? `${m.balloonsValid}` : '-'
+    },
+    {
+        id: 'balloonsHit',
+        block: 'game',
+        gameModes: ['Balloons'],
+        label: 'Hits',
+        value: (m) => m.balloonsHit !== undefined ? `${m.balloonsHit}` : '-'
+    },
+    {
+        id: 'balloonsMissed',
+        block: 'game',
+        gameModes: ['Balloons'],
+        label: 'Misses',
+        value: (m) => m.balloonsMissed !== undefined ? `${m.balloonsMissed}` : '-'
+    },
+    {
+        id: 'balloonsHitRate',
+        block: 'game',
+        gameModes: ['Balloons'],
+        label: 'Hit rate',
+        value: (m) => m.balloonsHitRate !== undefined ? `${m.balloonsHitRate.toFixed(1)}<span class="metric-unit">%</span>` : '-'
+    },
+    {
+        id: 'balloonsAvgReload',
+        block: 'game',
+        gameModes: ['Balloons'],
+        label: 'Average reload time',
+        value: (m) => (m.balloonsAvgReload !== null && m.balloonsAvgReload !== undefined)
+            ? `${m.balloonsAvgReload.toFixed(3)}<span class="metric-unit">s</span>`
+            : '-'
+    },
+    {
+        id: 'balloonsMedianReload',
+        block: 'game',
+        gameModes: ['Balloons'],
+        label: 'Median reload time',
+        value: (m) => (m.balloonsMedianReload !== null && m.balloonsMedianReload !== undefined)
+            ? `${m.balloonsMedianReload.toFixed(3)}<span class="metric-unit">s</span>`
+            : '-'
+    },
+    {
+        id: 'balloonsStdReload',
+        block: 'game',
+        gameModes: ['Balloons'],
+        label: 'Reload standard deviation',
+        value: (m) => (m.balloonsStdReload !== null && m.balloonsStdReload !== undefined)
+            ? `±${m.balloonsStdReload.toFixed(3)}<span class="metric-unit">s</span>`
+            : '-'
+    },
+    {
+        id: 'balloonsObjective',
+        block: 'game',
+        gameModes: ['Balloons'],
+        label: 'Goal',
+        value: (m) => m.balloonsObjective
+            ? `<span style="color: var(--accent-color);">Reached</span>`
+            : `<span style="color: #f87171;">Not reached</span>`
+    }
 ];
 
 export const UI = {
@@ -256,14 +327,14 @@ export const UI = {
                 return `<div class="metric-card"><div class="metric-label">${label}</div><div class="metric-value">${val}</div></div>`;
             }).join('');
         } else if (currentBlock.id === 'game') {
-            const modeName = AppState.gameMode || 'Juego';
+            const modeName = AppState.gameMode || 'Game';
             const diffText = AppState.difficulty ? ` (${AppState.difficulty})` : '';
             cardsHTML = `
                 <div class="metric-card" style="grid-column: span 2; text-align: center; padding: 0.8rem 0.4rem;">
-                    <div class="metric-label">Modo Detectado</div>
+                    <div class="metric-label">Detected Mode</div>
                     <div class="metric-value" style="color: var(--accent-color); font-size: 0.95rem;">${modeName}${diffText}</div>
                     <div class="metric-unit" style="margin-top: 4px; color: var(--text-muted); font-size: 0.7rem;">
-                        Sin métricas específicas configuradas aún
+                        No specific metrics configured yet
                     </div>
                 </div>
             `;
@@ -271,7 +342,7 @@ export const UI = {
             cardsHTML = `
                 <div class="metric-card" style="grid-column: span 2; text-align: center; padding: 0.8rem 0.4rem;">
                     <div class="metric-label">${blockTitle}</div>
-                    <div class="metric-value" style="color: var(--text-muted); font-size: 0.8rem;">Sin métricas disponibles</div>
+                    <div class="metric-value" style="color: var(--text-muted); font-size: 0.8rem;">No metrics available</div>
                 </div>
             `;
         }
@@ -285,14 +356,14 @@ export const UI = {
 
         UI.els.metricsContainer.innerHTML = `
             <div class="metrics-slider-header">
-                <button class="metrics-slider-nav-btn" onclick="UI.prevMetricsSlide()" title="Anterior">
+                <button class="metrics-slider-nav-btn" onclick="UI.prevMetricsSlide()" title="Previous">
                     <i class="fas fa-chevron-left"></i>
                 </button>
                 <div class="metrics-slider-title-wrapper">
                     <span class="metrics-slider-title">${blockTitle}</span>
                     <span class="metrics-slider-counter">${AppState.currentMetricsSlide + 1}/${availableBlocks.length}</span>
                 </div>
-                <button class="metrics-slider-nav-btn" onclick="UI.nextMetricsSlide()" title="Siguiente">
+                <button class="metrics-slider-nav-btn" onclick="UI.nextMetricsSlide()" title="Next">
                     <i class="fas fa-chevron-right"></i>
                 </button>
             </div>

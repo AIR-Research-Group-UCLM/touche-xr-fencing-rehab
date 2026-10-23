@@ -91,6 +91,75 @@ export const MetricsEngine = {
         return peaks;
     },
 
+    calculateBalloonsMetrics: (dataSlice) => {
+        if (!dataSlice || dataSlice.length === 0) return null;
+
+        // Find last valid row with numeric data to prevent issues with trailing empty lines
+        let lastValidRow = null;
+        for (let i = dataSlice.length - 1; i >= 0; i--) {
+            const row = dataSlice[i];
+            if (row && (row['TotalGeneratedBalloons'] !== undefined || row['BalloonsHit'] !== undefined)) {
+                if (row['TotalGeneratedBalloons'] !== '' || row['BalloonsHit'] !== '') {
+                    lastValidRow = row;
+                    break;
+                }
+            }
+        }
+        if (!lastValidRow) return null;
+
+        const totalBalloons = parseInt(lastValidRow['TotalGeneratedBalloons'], 10) || 0;
+        const hits = parseInt(lastValidRow['BalloonsHit'], 10) || 0;
+        const misses = parseInt(lastValidRow['BalloonsMissed'], 10) || 0;
+        const validBalloons = hits + misses;
+        const hitRate = validBalloons > 0 ? (hits / validBalloons) * 100 : 0;
+
+        const reloads = [];
+        for (let i = 0; i < dataSlice.length; i++) {
+            const val = parseFloat(dataSlice[i]['TimeToReload']);
+            if (!isNaN(val) && val > 0) {
+                reloads.push(val);
+            }
+        }
+
+        let avgReload = null;
+        let medianReload = null;
+        let stdReload = null;
+
+        if (reloads.length > 0) {
+            const sum = reloads.reduce((acc, v) => acc + v, 0);
+            avgReload = sum / reloads.length;
+
+            const sorted = [...reloads].sort((a, b) => a - b);
+            const mid = Math.floor(sorted.length / 2);
+            medianReload = (sorted.length % 2 !== 0)
+                ? sorted[mid]
+                : (sorted[mid - 1] + sorted[mid]) / 2;
+
+            if (reloads.length > 1) {
+                const variance = reloads.reduce((acc, v) => acc + Math.pow(v - avgReload, 2), 0) / (reloads.length - 1);
+                stdReload = Math.sqrt(variance);
+            } else {
+                stdReload = 0;
+            }
+        }
+
+        const objectiveCompleted = dataSlice.some(r => parseInt(r['ObjectiveCompleted'], 10) === 1);
+
+        return {
+            balloonsReal: totalBalloons,
+            balloonsValid: validBalloons,
+            balloonsTotal: totalBalloons,
+            balloonsHit: hits,
+            balloonsMissed: misses,
+            balloonsHitRate: hitRate,
+            balloonsAvgReload: avgReload,
+            balloonsMedianReload: medianReload,
+            balloonsStdReload: stdReload,
+            balloonsObjective: objectiveCompleted,
+            balloonsReloadCount: reloads.length
+        };
+    },
+
     computeAll: (dataSlice, prefix) => {
         const positions = MetricsEngine.extractPositions(dataSlice, prefix);
         const times = dataSlice.map(row => parseFloat(row['Time']));
@@ -116,6 +185,14 @@ export const MetricsEngine = {
         const handZRange = Math.max(...handZ) - Math.min(...handZ);
         const compRatio = handZRange > 0 ? (headZRange / handZRange) * 100 : 0;
 
+        let gameMetrics = {};
+        if (AppState.gameMode === 'Balloons' || (dataSlice[0] && dataSlice[0]['TotalGeneratedBalloons'] !== undefined)) {
+            const bMetrics = MetricsEngine.calculateBalloonsMetrics(dataSlice);
+            if (bMetrics) {
+                gameMetrics = bMetrics;
+            }
+        }
+
         return {
             ...volMetrics,
             avgVelocity: velMetrics.avgVelocity,
@@ -123,7 +200,8 @@ export const MetricsEngine = {
             velPeaks,
             headDisp: headDist,
             compRatio,
-            monoHandDist
+            monoHandDist,
+            ...gameMetrics
         };
     }
 };

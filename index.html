@@ -171,7 +171,7 @@
     <div id="metricsModal" class="modal">
         <div class="modal-content">
             <span class="close-modal" onclick="UI.closeModal()">&times;</span>
-            <h2>📊 Clinical Metrics Glossary</h2>
+            <h2>Metrics Glossary</h2>
 
             <h4>ROM Volume (m³)</h4>
             <p>Total 3D space occupied by the movement (Bounding Box).</p>
@@ -202,16 +202,35 @@
             <p>Percentage of movement contributed by the body (head) relative to the reference hand in the forward axis
                 (Z).</p>
             <ul>
-                <li><strong>
-                        < 50%:</strong> Dominant arm movement (static or standing without stepping).</li>
+                <li><strong>&lt; 50%:</strong> Dominant arm movement (static or standing without stepping).</li>
                 <li><strong>50% - 85%:</strong> Normal range for actions involving a step/lunge or natural inclination.
                 </li>
-                <li><strong>> 90%:</strong> Excessive compensation (the patient advances almost exclusively with the
+                <li><strong>&gt; 90%:</strong> Excessive compensation (the patient advances almost exclusively with the
                     trunk, with a rigid or locked arm).</li>
             </ul>
 
             <h4>Velocity Peaks (NVP)</h4>
             <p>Number of times the velocity increases and then decreases. Measures smoothness.</p>
+
+            <h3 style="margin-top: 1.2rem; color: var(--accent-color); font-size: 1rem;">Balloons Minigame</h3>
+            <h4>Real vs. Valid Spawned Balloons</h4>
+            <p><strong>Real spawned balloons:</strong> Total balloons instantiated during the minigame.</p>
+            <p><strong>Valid spawned balloons:</strong> Balloons that reached a resolution (Hits + Misses), excluding
+                unresolved balloons still active when time ran out.</p>
+
+            <h4>Hits & Misses</h4>
+            <p><strong>Hits:</strong> Balloons successfully popped with the sword. <strong>Misses:</strong> Balloons
+                that escaped overhead without being hit.</p>
+
+            <h4>Hit Rate (%)</h4>
+            <p>Accuracy percentage: (Hits / Valid Spawned Balloons) * 100.</p>
+
+            <h4>Time to Reload</h4>
+            <p>Time in seconds from popping a balloon until the hand returns to guard/chest position (&le; 0.40 m from
+                head). Calculates mean, median, and standard deviation.</p>
+
+            <h4>Goal</h4>
+            <p>Indicates whether the score goal set for the selected difficulty was reached.</p>
         </div>
     </div>
 </body>
