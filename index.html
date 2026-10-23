@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rehab Immersive - Dashboard Modular</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/styles/main.css">
+    <script type="module" src="/src/js/main.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1>Rehab Immersive</h1>
+                <h2>Upper Limb Rehabilitation</h2>
+            </div>
+            <div id="fileInfoBadge" class="file-info-badge" style="display: none;">
+                <span id="badgeGameMode" class="badge-tag game"></span>
+                <span id="badgeDifficulty" class="badge-tag diff"></span>
+                <span id="badgeHand" class="badge-tag hand"></span>
+            </div>
+        </div>
+
+        <div class="upload-section" id="uploadSection">
+            <div class="upload-icon">📊</div>
+            <div class="upload-text" id="uploadText">Drop your Fencing CSV</div>
+            <input type="file" id="fileInput" accept=".csv">
+        </div>
+
+        <div class="analysis-section" id="analysisSection">
+            <div class="sidebar" id="sidebarNav"></div>
+
+            <div class="panel-base">
+                <div class="data-panel-content">
+
+                    <div class="control-group">
+                        <div class="player-row">
+                            <button class="ctrl-btn" id="playBtn" onclick="Playback.togglePlay()"><i
+                                    class="fas fa-play"></i></button>
+                            <button class="ctrl-btn" id="stopBtn" onclick="Playback.stopPlay()"
+                                style="display:none; background: #ef4444;"><i class="fas fa-stop"></i></button>
+                            <div class="playback-slider-container">
+                                <input type="range" id="playbackSlider" class="playback-slider" min="0" value="0"
+                                    step="1" oninput="Playback.manualSeek(this.value)">
+                            </div>
+                            <div class="frame-counter" id="frameCounter">-</div>
+                        </div>
+
+                        <div class="roi-container">
+                            <div class="roi-row">
+                                <span class="roi-label">START</span>
+                                <div class="roi-slider-wrapper">
+                                    <input type="range" id="cropStartSlider" class="roi-slider" min="0" value="0"
+                                        oninput="App.updateCrop('start')">
+                                </div>
+                                <span class="roi-val" id="cropStartVal">-</span>
+                            </div>
+                            <div class="roi-row">
+                                <span class="roi-label">END</span>
+                                <div class="roi-slider-wrapper">
+                                    <input type="range" id="cropEndSlider" class="roi-slider" min="0" value="100"
+                                        oninput="App.updateCrop('end')">
+                                </div>
+                                <span class="roi-val" id="cropEndVal">-</span>
+                            </div>
+                        </div>
+
+                        <div class="ref-hand-row" id="refHandRow">
+                            <span class="roi-label" style="width:auto">COMPENSATION REF.:</span>
+                            <div class="ref-hand-selector">
+                                <label class="ref-label">
+                                    <input type="radio" name="refHand" value="left" onchange="App.updateRefHand()">
+                                    <span>Left</span>
+                                </label>
+                                <label class="ref-label">
+                                    <input type="radio" name="refHand" value="right" checked
+                                        onchange="App.updateRefHand()">
+                                    <span>Right</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="panel-title" id="positionTitle">Position</h3>
+                    <div class="table-wrapper" id="posTableWrapper">
+                        <table id="positionTable">
+                            <thead>
+                                <tr>
+                                    <th>Frame</th>
+                                    <th>X</th>
+                                    <th>Y</th>
+                                    <th>Z</th>
+                                </tr>
+                            </thead>
+                            <tbody id="positionTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="panel-title" id="rotationTitle">Rotation</h3>
+                    <div class="table-wrapper" id="rotTableWrapper">
+                        <table id="rotationTable">
+                            <thead>
+                                <tr>
+                                    <th>Frame</th>
+                                    <th>X</th>
+                                    <th>Y</th>
+                                    <th>Z</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rotationTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="metrics-slider" id="metricsContainer"></div>
+
+                    <button class="btn-description" onclick="UI.openModal()">
+                        <i class="fas fa-info-circle"></i> Metrics Description
+                    </button>
+                </div>
+            </div>
+
+            <div class="panel-base">
+                <div class="viz-layout">
+                    <div class="viz-top">
+                        <div class="controls-row">
+                            <button class="plane-button active" data-plane="xy" onclick="Charts.changePlane('xy')">XY
+                                Plane</button>
+                            <button class="plane-button" data-plane="xz" onclick="Charts.changePlane('xz')">XZ
+                                Plane</button>
+                            <button class="plane-button" data-plane="yz" onclick="Charts.changePlane('yz')">YZ
+                                Plane</button>
+                            <div style="width: 1px; background: rgba(255,255,255,0.2); margin: 0 10px;"></div>
+                            <button class="plane-button" id="view3DBtn" onclick="Charts.toggle3DView()">3D
+                                View</button>
+                        </div>
+                        <div id="scatterChart"></div>
+                        <div id="view3DContainer" style="display: none;"></div>
+                    </div>
+                    <div class="viz-bottom">
+                        <div class="sub-chart">
+                            <h3 class="panel-title">Time Evolution</h3>
+                            <div id="position2DChart"></div>
+                        </div>
+                        <div class="sub-chart">
+                            <h3 class="panel-title" id="polarTitle">Polar Space (XY)</h3>
+                            <div
+                                style="flex:1; position: relative; display: flex; justify-content: center; align-items: center; min-height: 0;">
+                                <canvas id="polarChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="metricsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="UI.closeModal()">&times;</span>
+            <h2>📊 Clinical Metrics Glossary</h2>
+
+            <h4>ROM Volume (m³)</h4>
+            <p>Total 3D space occupied by the movement (Bounding Box).</p>
+
+            <h4>Range of Motion (X, Y, Z)</h4>
+            <p>Maximum amplitude reached in each anatomical axis.</p>
+
+            <h4>Average Velocity (m/s)</h4>
+            <p>Average speed of the end effector (hand or head) during the task.</p>
+
+            <h4>Tortuosity Index (Local Median)</h4>
+            <p>Median ratio between path length and straight-line distance, calculated in sliding 0.5 s windows.
+                Windows where the effector moves less than 2 cm are ignored, so rest periods do not affect the
+                result. This metric is <strong>independent of task duration and recording frequency</strong>.</p>
+            <ul>
+                <li><strong>1.00 - 1.05:</strong> Robotic/perfect movement.</li>
+                <li><strong>1.05 - 1.30:</strong> Healthy human range.</li>
+                <li><strong>> 1.35:</strong> Indicates tremor, ataxia, or motor inefficiency.</li>
+            </ul>
+
+            <h4>Head Displacement (m)</h4>
+            <p>Total distance traveled by the head.</p>
+
+            <h4>Hand Displacement (m)</h4>
+            <p>Total distance traveled by the hand.</p>
+
+            <h4>Compensation Ratio (%)</h4>
+            <p>Percentage of movement contributed by the body (head) relative to the reference hand in the forward axis
+                (Z).</p>
+            <ul>
+                <li><strong>
+                        < 50%:</strong> Dominant arm movement (static or standing without stepping).</li>
+                <li><strong>50% - 85%:</strong> Normal range for actions involving a step/lunge or natural inclination.
+                </li>
+                <li><strong>> 90%:</strong> Excessive compensation (the patient advances almost exclusively with the
+                    trunk, with a rigid or locked arm).</li>
+            </ul>
+
+            <h4>Velocity Peaks (NVP)</h4>
+            <p>Number of times the velocity increases and then decreases. Measures smoothness.</p>
+        </div>
+    </div>
+</body>
+
+</html>
