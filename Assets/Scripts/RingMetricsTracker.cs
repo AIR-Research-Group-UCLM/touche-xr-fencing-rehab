@@ -26,7 +26,7 @@ public class RingMetricsTracker : MonoBehaviour, IGameMetricsTracker
     public string GetRowValues()
     {
         float offsetToLog = lastImpactOffset;
-        lastImpactOffset = 0f; // Consume for this 30Hz frame
+        lastImpactOffset = 0f;
 
         string eventsToLog = pendingEvents.Count > 0 ? string.Join(";", pendingEvents) : "None";
         pendingEvents.Clear();
@@ -53,7 +53,6 @@ public class RingMetricsTracker : MonoBehaviour, IGameMetricsTracker
         pendingEvents.Clear();
     }
 
-    // --- Events called by Ring Game elements ---
     public void OnRingSpawned()
     {
         if (DataLogger.instance != null && !DataLogger.instance.IsLogging()) return;

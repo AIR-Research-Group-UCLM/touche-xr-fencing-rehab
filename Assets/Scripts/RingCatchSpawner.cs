@@ -76,6 +76,11 @@ public class RingCatchSpawner : MonoBehaviour
 
             GameObject newRing = Instantiate(ringPrefab, spawnPosition, Quaternion.identity);
 
+            if (RingCatchMetricsTracker.instance != null)
+            {
+                RingCatchMetricsTracker.instance.OnRingSpawned();
+            }
+
             Rigidbody ringRb = newRing.GetComponent<Rigidbody>();
             if (ringRb != null && playerHead != null)
             {

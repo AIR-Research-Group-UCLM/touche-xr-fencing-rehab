@@ -22,9 +22,9 @@ public class CatchableRing : MonoBehaviour
         }
     }
 
-    public void GetCaught(Transform guardTarget)
+    public bool GetCaught(Transform guardTarget)
     {
-        if (isCaught) return; 
+        if (isCaught) return false; 
         
         isCaught = true;
         slideTarget = guardTarget;
@@ -36,15 +36,27 @@ public class CatchableRing : MonoBehaviour
         }
 
         transform.SetParent(guardTarget);
+
+        Collider[] colliders = GetComponentsInChildren<Collider>();
+        foreach (Collider col in colliders)
+        {
+            col.enabled = false;
+        }
         
         if (ScoreManager.instance != null) 
         {
             ScoreManager.instance.AddPoint();
         }
+
+        return true;
     }
+
+    private bool isDestroyed = false;
 
     void Update()
     {
+        if (isDestroyed) return;
+
         if (isCaught && slideTarget != null)
         {
             transform.position = Vector3.MoveTowards(transform.position, slideTarget.position, slideSpeed * Time.deltaTime);
@@ -55,6 +67,13 @@ public class CatchableRing : MonoBehaviour
         {
             if (transform.position.y < missHeight)
             {
+                isDestroyed = true;
+
+                if (RingCatchMetricsTracker.instance != null)
+                {
+                    RingCatchMetricsTracker.instance.OnRingMissed();
+                }
+
                 if (missSound != null)
                 {
                     AudioSource.PlayClipAtPoint(missSound, transform.position);

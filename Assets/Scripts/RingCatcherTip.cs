@@ -14,9 +14,17 @@ public class RingCatcherTip : MonoBehaviour
             
             if (ringScript != null)
             {
-                ringScript.GetCaught(swordGuard);
-                HapticManager.instance.TriggerVibration(0.6f, 0.8f, 0.15f, OVRInput.Controller.RTouch);
-                AudioSource.PlayClipAtPoint(catchedSound, transform.position);
+                bool justCaught = ringScript.GetCaught(swordGuard);
+                if (justCaught)
+                {
+                    if (RingCatchMetricsTracker.instance != null)
+                    {
+                        RingCatchMetricsTracker.instance.OnRingCaught(transform.position);
+                    }
+
+                    HapticManager.instance.TriggerVibration(0.6f, 0.8f, 0.15f, OVRInput.Controller.RTouch);
+                    AudioSource.PlayClipAtPoint(catchedSound, transform.position);
+                }
             }
         }
     }
