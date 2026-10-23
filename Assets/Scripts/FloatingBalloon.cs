@@ -24,9 +24,19 @@ public class FloatingBalloon : MonoBehaviour
         if (transform.position.y > 4f || transform.position.z < -2f)
         {
             isDestroyed = true;
-            if (BalloonMetricsTracker.instance != null)
+            if (CompareTag("Ring") || (transform.parent != null && transform.parent.CompareTag("Ring")))
             {
-                BalloonMetricsTracker.instance.OnBalloonMissed();
+                if (RingMetricsTracker.instance != null)
+                {
+                    RingMetricsTracker.instance.OnRingMissed();
+                }
+            }
+            else
+            {
+                if (BalloonMetricsTracker.instance != null)
+                {
+                    BalloonMetricsTracker.instance.OnBalloonMissed();
+                }
             }
             Destroy(gameObject);
         }

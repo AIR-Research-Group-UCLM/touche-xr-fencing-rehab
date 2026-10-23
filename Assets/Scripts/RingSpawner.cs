@@ -163,6 +163,11 @@ public class RingSpawner : MonoBehaviour
                     fb.direction = -forwardDir;
                     fb.speed = currentRingSpeed;
                 }
+
+                if (RingMetricsTracker.instance != null)
+                {
+                    RingMetricsTracker.instance.OnRingSpawned();
+                }
             }
 
             yield return new WaitForSeconds(timeBetweenSpawns);

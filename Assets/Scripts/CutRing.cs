@@ -6,8 +6,27 @@ public class CutRing : MonoBehaviour
     {
         if (other.CompareTag("Ring"))
         {
-            Destroy(other.transform.parent.gameObject);
-            ScoreManager.instance.AddPoint();
+            Vector3 ringCenter = other.bounds.center;
+            float impactOffset = Vector3.Distance(transform.position, ringCenter);
+
+            if (RingMetricsTracker.instance != null)
+            {
+                RingMetricsTracker.instance.OnRingHit(impactOffset);
+            }
+
+            if (other.transform.parent != null)
+            {
+                Destroy(other.transform.parent.gameObject);
+            }
+            else
+            {
+                Destroy(other.gameObject);
+            }
+
+            if (ScoreManager.instance != null)
+            {
+                ScoreManager.instance.AddPoint();
+            }
         }
     }
 }
