@@ -248,6 +248,26 @@
 
             <h4>Goal</h4>
             <p>Indicates whether the score goal set for the selected difficulty was reached (Easy: 10, Medium: 15, High: 20 rings).</p>
+
+            <h3 style="margin-top: 1.2rem; color: var(--accent-color); font-size: 1rem;">RingCatch Minigame</h3>
+            <h4>Real vs. Valid Spawned Rings</h4>
+            <p><strong>Real spawned rings:</strong> Total rings tossed by the spawner during the session.</p>
+            <p><strong>Valid spawned rings:</strong> Rings that reached a resolution (Hits + Misses), excluding rings in the air when session time ended.</p>
+
+            <h4>Hits & Misses</h4>
+            <p><strong>Hits (Caught):</strong> Rings successfully intercepted and caught with the sword tip. <strong>Misses:</strong> Rings that hit the ground without being intercepted.</p>
+
+            <h4>Hit Rate (%)</h4>
+            <p>Accuracy percentage: (Hits / Valid Spawned Rings) * 100.</p>
+
+            <h4>Catch Distance (Extension)</h4>
+            <p>Forward distance along the Z-axis between sword tip and head at the moment of capture (|Z_tip - Z_head|). Measures full arm extension (~0.7–0.9 m) versus close to chest/guard (~0.2–0.4 m).</p>
+
+            <h4>Catch Height</h4>
+            <p>World Y-axis height where the ring was intercepted. Evaluates whether the patient intercepts at the parabolic peak or on descent.</p>
+
+            <h4>Goal</h4>
+            <p>Indicates whether the score goal set for the selected difficulty was reached (Easy: 5, Medium: 15, High: 25 caught rings).</p>
         </div>
     </div>
 </body>

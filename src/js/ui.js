@@ -238,6 +238,97 @@ export const METRIC_DEFINITIONS = [
         value: (m) => m.ringsObjective
             ? `<span style="color: var(--accent-color);">Reached</span>`
             : `<span style="color: #f87171;">Not reached</span>`
+    },
+
+    // RingCatch
+    {
+        id: 'rcReal',
+        block: 'game',
+        gameModes: ['RingCatch'],
+        label: 'Real spawned rings',
+        value: (m) => m.rcReal !== undefined ? `${m.rcReal}` : '-'
+    },
+    {
+        id: 'rcValid',
+        block: 'game',
+        gameModes: ['RingCatch'],
+        label: 'Valid spawned rings',
+        value: (m) => m.rcValid !== undefined ? `${m.rcValid}` : '-'
+    },
+    {
+        id: 'rcHit',
+        block: 'game',
+        gameModes: ['RingCatch'],
+        label: 'Hits',
+        value: (m) => m.rcHit !== undefined ? `${m.rcHit}` : '-'
+    },
+    {
+        id: 'rcMissed',
+        block: 'game',
+        gameModes: ['RingCatch'],
+        label: 'Misses',
+        value: (m) => m.rcMissed !== undefined ? `${m.rcMissed}` : '-'
+    },
+    {
+        id: 'rcHitRate',
+        block: 'game',
+        gameModes: ['RingCatch'],
+        label: 'Hit rate',
+        value: (m) => m.rcHitRate !== undefined ? `${m.rcHitRate.toFixed(1)}<span class="metric-unit">%</span>` : '-'
+    },
+    {
+        id: 'rcAvgDistance',
+        block: 'game',
+        gameModes: ['RingCatch'],
+        label: 'Average catch distance',
+        value: (m) => (m.rcAvgDistance !== null && m.rcAvgDistance !== undefined)
+            ? `${m.rcAvgDistance.toFixed(4)}<span class="metric-unit">m</span>`
+            : '-'
+    },
+    {
+        id: 'rcMedianDistance',
+        block: 'game',
+        gameModes: ['RingCatch'],
+        label: 'Median catch distance',
+        value: (m) => (m.rcMedianDistance !== null && m.rcMedianDistance !== undefined)
+            ? `${m.rcMedianDistance.toFixed(4)}<span class="metric-unit">m</span>`
+            : '-'
+    },
+    {
+        id: 'rcStdDistance',
+        block: 'game',
+        gameModes: ['RingCatch'],
+        label: 'Catch distance std dev',
+        value: (m) => (m.rcStdDistance !== null && m.rcStdDistance !== undefined)
+            ? `±${m.rcStdDistance.toFixed(4)}<span class="metric-unit">m</span>`
+            : '-'
+    },
+    {
+        id: 'rcAvgHeight',
+        block: 'game',
+        gameModes: ['RingCatch'],
+        label: 'Average catch height',
+        value: (m) => (m.rcAvgHeight !== null && m.rcAvgHeight !== undefined)
+            ? `${m.rcAvgHeight.toFixed(4)}<span class="metric-unit">m</span>`
+            : '-'
+    },
+    {
+        id: 'rcMedianHeight',
+        block: 'game',
+        gameModes: ['RingCatch'],
+        label: 'Median catch height',
+        value: (m) => (m.rcMedianHeight !== null && m.rcMedianHeight !== undefined)
+            ? `${m.rcMedianHeight.toFixed(4)}<span class="metric-unit">m</span>`
+            : '-'
+    },
+    {
+        id: 'rcObjective',
+        block: 'game',
+        gameModes: ['RingCatch'],
+        label: 'Goal',
+        value: (m) => m.rcObjective
+            ? `<span style="color: var(--accent-color);">Reached</span>`
+            : `<span style="color: #f87171;">Not reached</span>`
     }
 ];
 

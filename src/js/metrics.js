@@ -228,6 +228,96 @@ export const MetricsEngine = {
         };
     },
 
+    calculateRingCatchMetrics: (dataSlice) => {
+        if (!dataSlice || dataSlice.length === 0) return null;
+
+        let lastValidRow = null;
+        for (let i = dataSlice.length - 1; i >= 0; i--) {
+            const row = dataSlice[i];
+            if (row && (row['TotalGeneratedRings'] !== undefined || row['RingsHit'] !== undefined)) {
+                if (row['TotalGeneratedRings'] !== '' || row['RingsHit'] !== '') {
+                    lastValidRow = row;
+                    break;
+                }
+            }
+        }
+        if (!lastValidRow) return null;
+
+        const totalRings = parseInt(lastValidRow['TotalGeneratedRings'], 10) || 0;
+        const hits = parseInt(lastValidRow['RingsHit'], 10) || 0;
+        const misses = parseInt(lastValidRow['RingsMissed'], 10) || 0;
+        const validRings = hits + misses;
+        const hitRate = validRings > 0 ? (hits / validRings) * 100 : 0;
+
+        const distances = [];
+        const heights = [];
+
+        for (let i = 0; i < dataSlice.length; i++) {
+            const row = dataSlice[i];
+            const dVal = parseFloat(row['CatchDistance']);
+            if (!isNaN(dVal) && dVal > 0) {
+                distances.push(dVal);
+            }
+            const hVal = parseFloat(row['CatchHeight']);
+            if (!isNaN(hVal) && hVal > 0) {
+                heights.push(hVal);
+            }
+        }
+
+        let avgDist = null;
+        let medianDist = null;
+        let stdDist = null;
+
+        if (distances.length > 0) {
+            const sumD = distances.reduce((acc, v) => acc + v, 0);
+            avgDist = sumD / distances.length;
+
+            const sortedD = [...distances].sort((a, b) => a - b);
+            const midD = Math.floor(sortedD.length / 2);
+            medianDist = (sortedD.length % 2 !== 0)
+                ? sortedD[midD]
+                : (sortedD[midD - 1] + sortedD[midD]) / 2;
+
+            if (distances.length > 1) {
+                const varD = distances.reduce((acc, v) => acc + Math.pow(v - avgDist, 2), 0) / (distances.length - 1);
+                stdDist = Math.sqrt(varD);
+            } else {
+                stdDist = 0;
+            }
+        }
+
+        let avgH = null;
+        let medianH = null;
+
+        if (heights.length > 0) {
+            const sumH = heights.reduce((acc, v) => acc + v, 0);
+            avgH = sumH / heights.length;
+
+            const sortedH = [...heights].sort((a, b) => a - b);
+            const midH = Math.floor(sortedH.length / 2);
+            medianH = (sortedH.length % 2 !== 0)
+                ? sortedH[midH]
+                : (sortedH[midH - 1] + sortedH[midH]) / 2;
+        }
+
+        const objectiveCompleted = dataSlice.some(r => parseInt(r['ObjectiveCompleted'], 10) === 1);
+
+        return {
+            rcReal: totalRings,
+            rcValid: validRings,
+            rcHit: hits,
+            rcMissed: misses,
+            rcHitRate: hitRate,
+            rcAvgDistance: avgDist,
+            rcMedianDistance: medianDist,
+            rcStdDistance: stdDist,
+            rcAvgHeight: avgH,
+            rcMedianHeight: medianH,
+            rcObjective: objectiveCompleted,
+            rcCatchCount: distances.length
+        };
+    },
+
     computeAll: (dataSlice, prefix) => {
         const positions = MetricsEngine.extractPositions(dataSlice, prefix);
         const times = dataSlice.map(row => parseFloat(row['Time']));
@@ -258,6 +348,11 @@ export const MetricsEngine = {
             const bMetrics = MetricsEngine.calculateBalloonsMetrics(dataSlice);
             if (bMetrics) {
                 gameMetrics = { ...gameMetrics, ...bMetrics };
+            }
+        } else if (AppState.gameMode === 'RingCatch' || (dataSlice[0] && dataSlice[0]['CatchDistance'] !== undefined)) {
+            const rcMetrics = MetricsEngine.calculateRingCatchMetrics(dataSlice);
+            if (rcMetrics) {
+                gameMetrics = { ...gameMetrics, ...rcMetrics };
             }
         } else if (AppState.gameMode === 'Rings' || (dataSlice[0] && dataSlice[0]['TotalGeneratedRings'] !== undefined)) {
             const rMetrics = MetricsEngine.calculateRingsMetrics(dataSlice);
