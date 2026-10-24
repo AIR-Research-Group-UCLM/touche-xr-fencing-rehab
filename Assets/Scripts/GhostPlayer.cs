@@ -36,9 +36,13 @@ public class GhostPlayer : MiniGameBase
         }
     }
     
+    [Header("Ghost Visual Offsets")]
+    public Vector3 headRotationOffset = Vector3.zero;
+
     private GameObject spawnedGhost;
     private Transform ghostHead;
     private Rigidbody ghostHandRb;
+    private Quaternion initialHeadRotation = Quaternion.identity;
 
     private GhostRecording currentRecording;
     private bool isPlaying = false;
@@ -116,6 +120,10 @@ public class GhostPlayer : MiniGameBase
         spawnedGhost = Instantiate(ghostPrefab, spawnPos, spawnRot);
         
         ghostHead = spawnedGhost.transform.Find("GhostHead");
+        if (ghostHead != null)
+        {
+            initialHeadRotation = ghostHead.localRotation;
+        }
         ghostHandRb = spawnedGhost.transform.Find("GhostHand").GetComponent<Rigidbody>();
     }
 
@@ -169,7 +177,7 @@ public class GhostPlayer : MiniGameBase
             if (ghostHead != null)
             {
                 ghostHead.localPosition = interpHeadPos;
-                ghostHead.localRotation = interpHeadRot;
+                ghostHead.localRotation = interpHeadRot * initialHeadRotation * Quaternion.Euler(headRotationOffset);
             }
 
             if (ghostHandRb != null)
