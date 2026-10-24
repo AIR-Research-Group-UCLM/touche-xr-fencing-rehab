@@ -18,9 +18,23 @@ export const App = {
         if (!file.name.endsWith('.csv')) { alert('CSV required'); return; }
         AppState.currentMetricsSlide = 0;
         App.parseFileName(file.name);
+        AppState.timeChartMode = AppState.gameMode === 'Training' ? 'defense' : 'xyz';
         const reader = new FileReader();
         reader.onload = (e) => {
             App.parseCSV(e.target.result);
+            if (!AppState.gameMode && AppState.csvData.length > 0) {
+                const first = AppState.csvData[0];
+                if (first['TotalParries'] !== undefined || first['DodgeDistance'] !== undefined) {
+                    AppState.gameMode = 'Training';
+                    AppState.timeChartMode = 'defense';
+                }
+            }
+            const btnXYZ = document.getElementById('btnChartXYZ');
+            const btnTraining = document.getElementById('btnChartTraining');
+            if (btnXYZ && btnTraining) {
+                btnXYZ.classList.toggle('active', AppState.timeChartMode === 'xyz');
+                btnTraining.classList.toggle('active', AppState.timeChartMode === 'defense');
+            }
             UI.setupSidebar();
             UI.updateFileInfoBadge();
             UI.els.uploadSection.style.display = 'none';

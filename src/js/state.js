@@ -35,5 +35,6 @@ export const AppState = {
 
     currentPlane: 'xy',
     is3DViewActive: false,
-    polarChartInstance: null
+    polarChartInstance: null,
+    timeChartMode: 'xyz'
 };

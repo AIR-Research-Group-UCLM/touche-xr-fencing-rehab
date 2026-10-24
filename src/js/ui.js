@@ -329,6 +329,56 @@ export const METRIC_DEFINITIONS = [
         value: (m) => m.rcObjective
             ? `<span style="color: var(--accent-color);">Reached</span>`
             : `<span style="color: #f87171;">Not reached</span>`
+    },
+
+    // Training
+    {
+        id: 'trainingParries',
+        block: 'game',
+        gameModes: ['Training'],
+        label: 'Total Parries',
+        value: (m) => m.trainingParries !== undefined ? `${m.trainingParries}` : '-'
+    },
+    {
+        id: 'trainingHitsReceived',
+        block: 'game',
+        gameModes: ['Training'],
+        label: 'Hits Received',
+        value: (m) => m.trainingHitsReceived !== undefined ? `${m.trainingHitsReceived}` : '-'
+    },
+    {
+        id: 'trainingDefenseRatio',
+        block: 'game',
+        gameModes: ['Training'],
+        label: 'Defense Ratio',
+        value: (m) => m.trainingDefenseRatio !== undefined ? `${m.trainingDefenseRatio.toFixed(1)}<span class="metric-unit">%</span>` : '-'
+    },
+    {
+        id: 'trainingMaxDodge',
+        block: 'game',
+        gameModes: ['Training'],
+        label: 'Peak Trunk Dodge',
+        value: (m) => (m.trainingMaxDodge !== null && m.trainingMaxDodge !== undefined)
+            ? `${m.trainingMaxDodge.toFixed(4)}<span class="metric-unit">m</span>`
+            : '-'
+    },
+    {
+        id: 'trainingAvgDodge',
+        block: 'game',
+        gameModes: ['Training'],
+        label: 'Avg Trunk Dodge',
+        value: (m) => (m.trainingAvgDodge !== null && m.trainingAvgDodge !== undefined)
+            ? `${m.trainingAvgDodge.toFixed(4)}<span class="metric-unit">m</span>`
+            : '-'
+    },
+    {
+        id: 'trainingMedianDodge',
+        block: 'game',
+        gameModes: ['Training'],
+        label: 'Median Trunk Dodge',
+        value: (m) => (m.trainingMedianDodge !== null && m.trainingMedianDodge !== undefined)
+            ? `${m.trainingMedianDodge.toFixed(4)}<span class="metric-unit">m</span>`
+            : '-'
     }
 ];
 

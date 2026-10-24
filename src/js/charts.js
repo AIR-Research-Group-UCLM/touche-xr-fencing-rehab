@@ -76,23 +76,119 @@ export const Charts = {
         Plotly.newPlot('view3DContainer', [trace0, traceHigh], layout, { displayModeBar: true, responsive: true, displaylogo: false });
     },
 
+    setTimeChartMode: (mode) => {
+        AppState.timeChartMode = mode;
+        const btnXYZ = document.getElementById('btnChartXYZ');
+        const btnTraining = document.getElementById('btnChartTraining');
+        if (btnXYZ && btnTraining) {
+            btnXYZ.classList.toggle('active', mode === 'xyz');
+            btnTraining.classList.toggle('active', mode === 'defense');
+        }
+        Charts.update2D(App.getPrefix(AppState.currentView));
+    },
+
     update2D: (prefix) => {
-        const positions = AppState.csvData.map((row, i) => {
-            const f = AppState.allFrames[i];
-            const x = parseFloat(row[`${prefix}PosX`]);
-            const y = parseFloat(row[`${prefix}PosY`]);
-            const z = parseFloat(row[`${prefix}PosZ`]);
-            return (isNaN(x) || isNaN(y) || isNaN(z)) ? null : { frame: f, x, y, z };
-        }).filter(p => p !== null);
+        const timeControls = document.getElementById('timeChartModeControls');
+        const titleEl = document.getElementById('timeEvolutionTitle');
+        const isTraining = AppState.gameMode === 'Training' || 
+            (AppState.csvData[0] && (AppState.csvData[0]['DodgeDistance'] !== undefined || AppState.csvData[0]['ParryEvent'] !== undefined));
 
-        const frames = positions.map(p => p.frame);
-        const traces = [
-            { x: frames, y: positions.map(p => p.x), type: 'scatter', mode: 'lines', name: 'X', line: { color: Config.COLORS.X, width: 1.5 } },
-            { x: frames, y: positions.map(p => p.y), type: 'scatter', mode: 'lines', name: 'Y', line: { color: Config.COLORS.Y, width: 1.5 } },
-            { x: frames, y: positions.map(p => p.z), type: 'scatter', mode: 'lines', name: 'Z', line: { color: Config.COLORS.Z, width: 1.5 } }
-        ];
+        if (timeControls) {
+            timeControls.style.display = isTraining ? 'flex' : 'none';
+        }
 
-        const layout = { ...Charts.commonLayout, margin: { l: 30, r: 10, b: 20, t: 10 }, legend: { x: 0, y: 1, font: { size: 9 }, bgcolor: 'rgba(0,0,0,0.5)' }, xaxis: { ...Charts.commonLayout.xaxis, title: 'Real Frame' }, shapes: [] };
+        const isDefenseMode = isTraining && AppState.timeChartMode === 'defense';
+
+        if (titleEl) {
+            titleEl.textContent = isDefenseMode ? 'Core Dodge & Defense Events' : 'Time Evolution';
+        }
+
+        let traces = [];
+        let yTitle = 'Position (m)';
+
+        if (isDefenseMode) {
+            yTitle = 'Dodge Distance (m)';
+            const frames = [];
+            const dodgeValues = [];
+            const parryFrames = [];
+            const parryValues = [];
+            const hitFrames = [];
+            const hitValues = [];
+
+            AppState.csvData.forEach((row, i) => {
+                const f = AppState.allFrames[i];
+                const d = parseFloat(row['DodgeDistance']);
+                const dodge = !isNaN(d) ? d : 0;
+                frames.push(f);
+                dodgeValues.push(dodge);
+
+                const isParry = parseInt(row['ParryEvent'], 10) === 1 || (row['GameEvent'] && row['GameEvent'].includes('Parry'));
+                const isHit = parseInt(row['HitReceivedEvent'], 10) === 1 || (row['GameEvent'] && row['GameEvent'].includes('HitReceived'));
+
+                if (isParry) {
+                    parryFrames.push(f);
+                    parryValues.push(dodge);
+                }
+                if (isHit) {
+                    hitFrames.push(f);
+                    hitValues.push(dodge);
+                }
+            });
+
+            traces = [
+                {
+                    x: frames,
+                    y: dodgeValues,
+                    type: 'scatter',
+                    mode: 'lines',
+                    name: 'Dodge Distance',
+                    line: { color: '#38bdf8', width: 2 },
+                    hovertemplate: 'Time: %{x}s<br>Dodge: %{y:.4f}m<extra></extra>'
+                },
+                {
+                    x: parryFrames,
+                    y: parryValues,
+                    type: 'scatter',
+                    mode: 'markers',
+                    name: 'Parry (Clash)',
+                    marker: { size: 9, color: '#22c55e', symbol: 'circle', line: { color: '#ffffff', width: 1.5 } },
+                    hovertemplate: 'PARRY<br>Time: %{x}s<br>Dodge: %{y:.4f}m<extra></extra>'
+                },
+                {
+                    x: hitFrames,
+                    y: hitValues,
+                    type: 'scatter',
+                    mode: 'markers',
+                    name: 'Hit Received',
+                    marker: { size: 10, color: '#ef4444', symbol: 'x', line: { color: '#ef4444', width: 2.5 } },
+                    hovertemplate: 'HIT RECEIVED<br>Time: %{x}s<br>Dodge: %{y:.4f}m<extra></extra>'
+                }
+            ];
+        } else {
+            const positions = AppState.csvData.map((row, i) => {
+                const f = AppState.allFrames[i];
+                const x = parseFloat(row[`${prefix}PosX`]);
+                const y = parseFloat(row[`${prefix}PosY`]);
+                const z = parseFloat(row[`${prefix}PosZ`]);
+                return (isNaN(x) || isNaN(y) || isNaN(z)) ? null : { frame: f, x, y, z };
+            }).filter(p => p !== null);
+
+            const frames = positions.map(p => p.frame);
+            traces = [
+                { x: frames, y: positions.map(p => p.x), type: 'scatter', mode: 'lines', name: 'X', line: { color: Config.COLORS.X, width: 1.5 } },
+                { x: frames, y: positions.map(p => p.y), type: 'scatter', mode: 'lines', name: 'Y', line: { color: Config.COLORS.Y, width: 1.5 } },
+                { x: frames, y: positions.map(p => p.z), type: 'scatter', mode: 'lines', name: 'Z', line: { color: Config.COLORS.Z, width: 1.5 } }
+            ];
+        }
+
+        const layout = {
+            ...Charts.commonLayout,
+            margin: { l: 40, r: 15, b: 25, t: 10 },
+            legend: { x: 0, y: 1.05, orientation: 'h', font: { size: 9 }, bgcolor: 'rgba(0,0,0,0.5)' },
+            xaxis: { ...Charts.commonLayout.xaxis, title: 'Time (s)' },
+            yaxis: { ...Charts.commonLayout.yaxis, title: yTitle, autorange: true },
+            shapes: []
+        };
 
         if (AppState.selectedFrameIndex !== null) {
             const fReal = AppState.allFrames[AppState.selectedFrameIndex];

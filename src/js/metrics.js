@@ -318,6 +318,74 @@ export const MetricsEngine = {
         };
     },
 
+    calculateTrainingMetrics: (dataSlice) => {
+        if (!dataSlice || dataSlice.length === 0) return null;
+
+        let lastValidRow = null;
+        for (let i = dataSlice.length - 1; i >= 0; i--) {
+            const row = dataSlice[i];
+            if (row && (row['TotalParries'] !== undefined || row['TotalHitsReceived'] !== undefined || row['DodgeDistance'] !== undefined)) {
+                if (row['TotalParries'] !== '' || row['TotalHitsReceived'] !== '' || row['DodgeDistance'] !== '') {
+                    lastValidRow = row;
+                    break;
+                }
+            }
+        }
+        if (!lastValidRow) return null;
+
+        const parries = lastValidRow['TotalParries'] !== undefined && lastValidRow['TotalParries'] !== ''
+            ? (parseInt(lastValidRow['TotalParries'], 10) || 0)
+            : dataSlice.filter(r => parseInt(r['ParryEvent'], 10) === 1).length;
+
+        const hitsReceived = lastValidRow['TotalHitsReceived'] !== undefined && lastValidRow['TotalHitsReceived'] !== ''
+            ? (parseInt(lastValidRow['TotalHitsReceived'], 10) || 0)
+            : dataSlice.filter(r => parseInt(r['HitReceivedEvent'], 10) === 1).length;
+
+        const totalInteractions = parries + hitsReceived;
+
+        let defenseRatio = 100.0;
+        if (lastValidRow['DefenseRatio'] !== undefined && lastValidRow['DefenseRatio'] !== '') {
+            const parsedRatio = parseFloat(lastValidRow['DefenseRatio']);
+            defenseRatio = isNaN(parsedRatio) ? 100.0 : parsedRatio;
+        } else if (totalInteractions > 0) {
+            defenseRatio = (parries / totalInteractions) * 100;
+        }
+
+        const dodges = [];
+        for (let i = 0; i < dataSlice.length; i++) {
+            const val = parseFloat(dataSlice[i]['DodgeDistance']);
+            if (!isNaN(val) && val >= 0) {
+                dodges.push(val);
+            }
+        }
+
+        let maxDodge = 0;
+        let avgDodge = 0;
+        let medianDodge = 0;
+
+        if (dodges.length > 0) {
+            maxDodge = Math.max(...dodges);
+            const sumD = dodges.reduce((acc, v) => acc + v, 0);
+            avgDodge = sumD / dodges.length;
+
+            const sortedD = [...dodges].sort((a, b) => a - b);
+            const midD = Math.floor(sortedD.length / 2);
+            medianDodge = (sortedD.length % 2 !== 0)
+                ? sortedD[midD]
+                : (sortedD[midD - 1] + sortedD[midD]) / 2;
+        }
+
+        return {
+            trainingParries: parries,
+            trainingHitsReceived: hitsReceived,
+            trainingInteractions: totalInteractions,
+            trainingDefenseRatio: defenseRatio,
+            trainingMaxDodge: maxDodge,
+            trainingAvgDodge: avgDodge,
+            trainingMedianDodge: medianDodge
+        };
+    },
+
     computeAll: (dataSlice, prefix) => {
         const positions = MetricsEngine.extractPositions(dataSlice, prefix);
         const times = dataSlice.map(row => parseFloat(row['Time']));
@@ -358,6 +426,11 @@ export const MetricsEngine = {
             const rMetrics = MetricsEngine.calculateRingsMetrics(dataSlice);
             if (rMetrics) {
                 gameMetrics = { ...gameMetrics, ...rMetrics };
+            }
+        } else if (AppState.gameMode === 'Training' || (dataSlice[0] && (dataSlice[0]['TotalParries'] !== undefined || dataSlice[0]['DodgeDistance'] !== undefined))) {
+            const tMetrics = MetricsEngine.calculateTrainingMetrics(dataSlice);
+            if (tMetrics) {
+                gameMetrics = { ...gameMetrics, ...tMetrics };
             }
         }
 

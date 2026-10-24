@@ -152,7 +152,13 @@
                     </div>
                     <div class="viz-bottom">
                         <div class="sub-chart">
-                            <h3 class="panel-title">Time Evolution</h3>
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 8px;">
+                                <h3 class="panel-title" id="timeEvolutionTitle" style="margin-bottom: 0;">Time Evolution</h3>
+                                <div id="timeChartModeControls" style="display: none; gap: 6px;">
+                                    <button class="plane-button active" id="btnChartXYZ" onclick="Charts.setTimeChartMode('xyz')" style="padding: 0.25rem 0.8rem; font-size: 0.75rem;">XYZ</button>
+                                    <button class="plane-button" id="btnChartTraining" onclick="Charts.setTimeChartMode('defense')" style="padding: 0.25rem 0.8rem; font-size: 0.75rem;">Dodge & Defense</button>
+                                </div>
+                            </div>
                             <div id="position2DChart"></div>
                         </div>
                         <div class="sub-chart">
@@ -268,6 +274,25 @@
 
             <h4>Goal</h4>
             <p>Indicates whether the score goal set for the selected difficulty was reached (Easy: 5, Medium: 15, High: 25 caught rings).</p>
+
+            <h3 style="margin-top: 1.2rem; color: var(--accent-color); font-size: 1rem;">Training Minigame (Ghost Fight)</h3>
+            <h4>Total Parries</h4>
+            <p>Cumulative count of successful blade-on-blade defensive parries executed against the ghost's attacks.</p>
+
+            <h4>Hits Received</h4>
+            <p>Cumulative count of incoming ghost attacks that made contact with the player's body.</p>
+
+            <h4>Defense Ratio (%)</h4>
+            <p>Overall defensive success rate: [Total Parries / (Total Parries + Hits Received)] * 100. Evaluates defensive efficiency in neutralizing incoming attacks.</p>
+
+            <h4>Trunk Dodge Distance (m)</h4>
+            <p>Continuous displacement signal (at 30 Hz) capturing backward retraction of the head/trunk relative to the baseline guard stance. Reflects dynamic core stability and postural evasion.</p>
+
+            <h4>Peak Trunk Dodge (m)</h4>
+            <p>Maximum backward retraction amplitude reached by the trunk during the session.</p>
+
+            <h4>Dodge & Defense Temporal Timeline</h4>
+            <p>Kinematic graph showing continuous trunk dodge displacement over time, highlighting successful parry clashes (green markers) and received body hits (red markers).</p>
         </div>
     </div>
 </body>
