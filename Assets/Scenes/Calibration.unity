@@ -3013,6 +3013,12 @@ MonoBehaviour:
   arrowDistance: 0.9
   arrowScale: 1
   arrowColor: {r: 1, g: 0.21706726, b: 0.10196078, a: 1}
+  targetSpherePrefab: {fileID: 6707142060733660912, guid: cbc2dc8f242823a469cb3586c6bf0e65, type: 3}
+  targetForwardCentral: {x: 0, y: 1.25, z: 2.5}
+  targetHighInside: {x: -1, y: 2.5, z: 0}
+  targetHighOutside: {x: 1, y: 2.5, z: 0}
+  targetLowInside: {x: -1, y: 0, z: 0}
+  targetLowOutside: {x: 1, y: 0, z: 0}
   prepareSeconds: 4
   repCountdownSeconds: 3
   explorationDuration: 8

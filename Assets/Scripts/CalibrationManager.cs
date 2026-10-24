@@ -22,6 +22,20 @@ public class CalibrationManager : MonoBehaviour
     [Tooltip("Color used if the material is not assigned")]
     public Color arrowColor = new Color(1f, 0.82f, 0.1f);
 
+    [Header("Target Sphere (Reference Target)")]
+    [Tooltip("Reference sphere prefab that the user tries to touch (drag from project). If not assigned, no sphere appears.")]
+    public GameObject targetSpherePrefab;
+    [Tooltip("Target position for Forward Central")]
+    public Vector3 targetForwardCentral = new Vector3(0f, 1.25f, 2.5f);
+    [Tooltip("Target position for High Inside (top-left)")]
+    public Vector3 targetHighInside = new Vector3(-1f, 2.5f, 2.5f);
+    [Tooltip("Target position for High Outside (top-right)")]
+    public Vector3 targetHighOutside = new Vector3(1f, 2.5f, 2.5f);
+    [Tooltip("Target position for Low Inside (bottom-left)")]
+    public Vector3 targetLowInside = new Vector3(-1f, 0f, 2.5f);
+    [Tooltip("Target position for Low Outside (bottom-right)")]
+    public Vector3 targetLowOutside = new Vector3(1f, 0f, 2.5f);
+
     [Header("Timings (seconds)")]
     public float prepareSeconds = 4f;
     public float repCountdownSeconds = 3f;
@@ -31,14 +45,14 @@ public class CalibrationManager : MonoBehaviour
     [Header("On-screen texts (English)")]
     [TextArea] public string prepareText = "Prepare: get into guard position";
     [TextArea] public string guardText = "Get into guard position and stay still";
-    [TextArea] public string prepareExtensionText = "Get ready to reach as far as possible";
+    [TextArea] public string prepareExtensionText = "Get ready to reach the yellow sphere!";
     [TextArea] public string returnToGuardText = "Return to guard position";
-    [TextArea] public string forwardText = "Reach FORWARD as far as you can";
-    [TextArea] public string highInsideText = "Reach HIGH INSIDE (top-left) as far as you can";
-    [TextArea] public string highOutsideText = "Reach HIGH OUTSIDE (top-right) as far as you can";
-    [TextArea] public string lowOutsideText = "Reach LOW OUTSIDE (bottom-right) as far as you can";
-    [TextArea] public string lowInsideText = "Reach LOW INSIDE (bottom-left) as far as you can";
-    [TextArea] public string backText = "Lean your TORSO BACKWARD as far as you can";
+    [TextArea] public string forwardText = "Reach FORWARD to the YELLOW SPHERE as far as you can!";
+    [TextArea] public string highInsideText = "Reach HIGH and LEFT to the YELLOW SPHERE as far as you can!";
+    [TextArea] public string highOutsideText = "Reach HIGH and RIGHT to the YELLOW SPHERE as far as you can!";
+    [TextArea] public string lowOutsideText = "Reach LOW and RIGHT to the YELLOW SPHERE as far as you can!";
+    [TextArea] public string lowInsideText = "Reach LOW and LEFT to the YELLOW SPHERE as far as you can!";
+    [TextArea] public string backText = "Lean your TORSO BACKWARD to the YELLOW SPHERE as far as you can!";
     [TextArea] public string recordedText = "Recorded!";
     [TextArea] public string finishedText = "Calibration completed";
 
@@ -77,6 +91,7 @@ public class CalibrationManager : MonoBehaviour
         public bool showArrow;
         public bool placement;
         public bool useHead;
+        public bool showTargetSphere;
     }
     private List<Step> sequence;
     private int currentStepIndex;
@@ -108,6 +123,7 @@ public class CalibrationManager : MonoBehaviour
     private bool currentUsesHead = false;
 
     private GameObject arrowObj;
+    private GameObject targetSphereInstance;
 
     void Start()
     {
@@ -129,12 +145,12 @@ public class CalibrationManager : MonoBehaviour
     {
         sequence = new List<Step>
         {
-            new Step { dir = FencingDirection.ForwardCentral, text = forwardText,   aim = new Vector3( 0,  0.5f, 1), showArrow = true,  placement = true,  useHead = false },
-            new Step { dir = FencingDirection.HighInside,     text = highInsideText,   aim = new Vector3(-1,  1, 0), showArrow = true,  placement = true,  useHead = false },
-            new Step { dir = FencingDirection.HighOutside,    text = highOutsideText,    aim = new Vector3( 1,  1, 0), showArrow = true,  placement = true,  useHead = false },
-            new Step { dir = FencingDirection.LowOutside,     text = lowOutsideText,   aim = new Vector3( 1, -1, 0), showArrow = true,  placement = true,  useHead = false },
-            new Step { dir = FencingDirection.LowInside,      text = lowInsideText,  aim = new Vector3(-1, -1, 0), showArrow = true,  placement = true,  useHead = false },
-            new Step { dir = FencingDirection.BackwardLean,   text = backText, aim = new Vector3( 0,  0,-1), showArrow = false, placement = false, useHead = true  },
+            new Step { dir = FencingDirection.ForwardCentral, text = forwardText,     aim = new Vector3( 0,  0.5f, 1), showArrow = true,  placement = true,  useHead = false, showTargetSphere = true  },
+            new Step { dir = FencingDirection.HighInside,     text = highInsideText,   aim = new Vector3(-1,  1, 0),    showArrow = true,  placement = true,  useHead = false, showTargetSphere = true  },
+            new Step { dir = FencingDirection.HighOutside,    text = highOutsideText,  aim = new Vector3( 1,  1, 0),    showArrow = true,  placement = true,  useHead = false, showTargetSphere = true  },
+            new Step { dir = FencingDirection.LowOutside,     text = lowOutsideText,   aim = new Vector3( 1, -1, 0),    showArrow = true,  placement = true,  useHead = false, showTargetSphere = true  },
+            new Step { dir = FencingDirection.LowInside,      text = lowInsideText,    aim = new Vector3(-1, -1, 0),    showArrow = true,  placement = true,  useHead = false, showTargetSphere = true  },
+            new Step { dir = FencingDirection.BackwardLean,   text = backText,         aim = new Vector3( 0,  0,-1),    showArrow = false, placement = false, useHead = true,  showTargetSphere = false },
         };
     }
 
@@ -149,6 +165,7 @@ public class CalibrationManager : MonoBehaviour
         countdownTimer = prepareSeconds;
 
         ShowArrow(false);
+        ShowTargetSphere(false, Vector3.zero);
         ShowSubjectPrompt();
     }
 
@@ -339,6 +356,7 @@ public class CalibrationManager : MonoBehaviour
             currentDir.direction, currentMaxMetric,
             F(bestSample.tipLocal), F(bestSample.handLocal), F(bestSample.headLocal)));
 
+        ShowTargetSphere(false, Vector3.zero);
         phase = Phase.RecordedPause;
         countdownTimer = recordedPauseSeconds;
         SetText(string.Format("{0}\nMax reached: {1:0.00} m", recordedText, Mathf.Max(0f, currentMaxMetric)));
@@ -370,6 +388,7 @@ public class CalibrationManager : MonoBehaviour
         profile.directions.Add(currentDir);
 
         ShowArrow(st.showArrow);
+        ShowTargetSphere(st.showTargetSphere, GetTargetPositionForDirection(st.dir));
         BeginRepCountdown();
     }
 
@@ -384,6 +403,7 @@ public class CalibrationManager : MonoBehaviour
     {
         phase = Phase.Finished;
         ShowArrow(false);
+        ShowTargetSphere(false, Vector3.zero);
 
         profile.ComputeMedians();
         CalibrationProfileStore.Save(profile);
@@ -513,6 +533,57 @@ public class CalibrationManager : MonoBehaviour
         arrowObj.transform.position = gpos + grot * new Vector3(0f, -0.45f, arrowDistance);
         arrowObj.transform.rotation = Quaternion.LookRotation(aimWorld, Vector3.up);
         arrowObj.transform.localScale = Vector3.one * arrowScale;
+    }
+
+    private Vector3 GetTargetPositionForDirection(FencingDirection dir)
+    {
+        switch (dir)
+        {
+            case FencingDirection.ForwardCentral: return targetForwardCentral;
+            case FencingDirection.HighInside:     return targetHighInside;
+            case FencingDirection.HighOutside:    return targetHighOutside;
+            case FencingDirection.LowInside:      return targetLowInside;
+            case FencingDirection.LowOutside:     return targetLowOutside;
+            default:                              return Vector3.zero;
+        }
+    }
+
+    private void ShowTargetSphere(bool show, Vector3 targetPos)
+    {
+        if (targetSpherePrefab == null)
+        {
+            if (targetSphereInstance != null) targetSphereInstance.SetActive(false);
+            return;
+        }
+
+        if (targetSphereInstance == null)
+        {
+            targetSphereInstance = Instantiate(targetSpherePrefab);
+            targetSphereInstance.name = "CalibrationTargetSphere";
+        }
+
+        if (!show)
+        {
+            targetSphereInstance.SetActive(false);
+            return;
+        }
+
+        Vector3 origin = guardCaptured ? profile.referenceHeadPosition : (head != null ? head.position : Vector3.zero);
+        Quaternion rot = guardCaptured ? profile.referenceHeadRotation : (head != null ? Quaternion.Euler(0, head.eulerAngles.y, 0) : Quaternion.identity);
+        Vector3 fwd = rot * Vector3.forward;
+        Vector3 right = rot * Vector3.right;
+
+        Vector3 worldPos = new Vector3(origin.x, 0f, origin.z) + right * targetPos.x + fwd * targetPos.z + Vector3.up * targetPos.y;
+        targetSphereInstance.transform.position = worldPos;
+        targetSphereInstance.SetActive(true);
+    }
+
+    void OnDestroy()
+    {
+        if (targetSphereInstance != null)
+        {
+            Destroy(targetSphereInstance);
+        }
     }
 
     // Utility
