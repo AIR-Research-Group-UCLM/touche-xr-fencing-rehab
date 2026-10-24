@@ -5,9 +5,12 @@ using TMPro;
 public class CalibrationManager : MonoBehaviour
 {
     [Header("Tracking references (drag them from the Hierarchy)")]
-    public Transform head;      // CenterEyeAnchor
-    public Transform hand;      // RightHandAnchor
-    public Transform swordTip;  // Sword_tip
+    public Transform head;
+    public Transform hand;
+    public Transform swordTip;
+    [Header("Left Hand references (used if left hand is selected)")]
+    public Transform leftHand;
+    public Transform leftSwordTip;
 
     [Header("UI Instructions & Navigation")]
     public TextMeshProUGUI instructionsText;
@@ -130,6 +133,12 @@ public class CalibrationManager : MonoBehaviour
 
     void Start()
     {
+        if (HapticManager.savedDominantHand == DominantHand.Left)
+        {
+            if (leftHand != null) hand = leftHand;
+            if (leftSwordTip != null) swordTip = leftSwordTip;
+        }
+
         if (!ReferencesValid()) return;
 
         SubjectSession.InitializeOnce(subjectId);

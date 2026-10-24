@@ -7,6 +7,8 @@ public class HapticManager : MonoBehaviour
 {
     public static HapticManager instance;
 
+    public static DominantHand savedDominantHand = DominantHand.Right;
+
     [Header("Dominant Hand")]
     public DominantHand dominantHand = DominantHand.Right;
     public GameObject rightHandObject;
@@ -14,8 +16,8 @@ public class HapticManager : MonoBehaviour
 
     void Awake()
     {
-        if (instance == null) instance = this;
-        else Destroy(gameObject);
+        instance = this;
+        dominantHand = savedDominantHand;
     }
 
     void Start()
@@ -26,6 +28,7 @@ public class HapticManager : MonoBehaviour
     public void SetDominantHand(DominantHand hand)
     {
         dominantHand = hand;
+        savedDominantHand = hand;
         ApplyDominantHandVisibility();
         Debug.Log($"[HapticManager] Dominant hand set to: {dominantHand}");
     }
