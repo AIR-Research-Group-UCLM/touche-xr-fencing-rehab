@@ -130,8 +130,12 @@ public class GameManager : MonoBehaviour
             currentGame = ghostPlayer;
         }
 
-        IGameMetricsTracker tracker = (currentGame != null) ? currentGame.MetricsTracker : null;
-        DataLogger.instance.StartLogging(option, tracker);
+        if (option != "recordGhost")
+        {
+            string modeName = (option == "playGhost") ? "training" : option;
+            IGameMetricsTracker tracker = (currentGame != null) ? currentGame.MetricsTracker : null;
+            DataLogger.instance.StartLogging(modeName, tracker);
+        }
 
         if (AudioManager.instance != null)
         {

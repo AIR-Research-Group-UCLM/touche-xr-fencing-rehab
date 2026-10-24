@@ -26,6 +26,11 @@ public class SwordClash : MonoBehaviour
                 }
 
                 lastClashTime = Time.time;
+
+                if (TrainingMetricsTracker.instance != null)
+                {
+                    TrainingMetricsTracker.instance.OnParry();
+                }
             }
         }
     }

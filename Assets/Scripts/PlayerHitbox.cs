@@ -43,9 +43,13 @@ public class PlayerHitbox : MonoBehaviour
 
         if (HapticManager.instance != null)
         {
-            // Vibración intensa y larga en ambos mandos
             HapticManager.instance.TriggerVibration(1f, 1f, 0.4f, OVRInput.Controller.RTouch);
             HapticManager.instance.TriggerVibration(1f, 1f, 0.4f, OVRInput.Controller.LTouch);
+        }
+
+        if (TrainingMetricsTracker.instance != null)
+        {
+            TrainingMetricsTracker.instance.OnHitReceived();
         }
     }
 

@@ -12,6 +12,29 @@ public class GhostPlayer : MiniGameBase
     
     [Header("Ghost References")]
     public GameObject ghostPrefab;
+
+    [Header("Metrics")]
+    public TrainingMetricsTracker tracker;
+
+    public override IGameMetricsTracker MetricsTracker
+    {
+        get
+        {
+            if (tracker == null) tracker = GetComponent<TrainingMetricsTracker>();
+            if (tracker == null) tracker = gameObject.AddComponent<TrainingMetricsTracker>();
+            return tracker;
+        }
+    }
+
+    void Awake()
+    {
+        if (tracker == null) tracker = GetComponent<TrainingMetricsTracker>();
+        if (tracker == null) tracker = gameObject.AddComponent<TrainingMetricsTracker>();
+        if (tracker != null && tracker.playerHead == null)
+        {
+            tracker.playerHead = playerHead;
+        }
+    }
     
     private GameObject spawnedGhost;
     private Transform ghostHead;
@@ -123,6 +146,10 @@ public class GhostPlayer : MiniGameBase
 
             if (currentIndex >= frames.Count - 1)
             {
+                if (tracker != null)
+                {
+                    tracker.OnTrainingCompleted();
+                }
                 StopPlayback();
                 GameManager.instance.ReturnToMenu();
                 yield break;
