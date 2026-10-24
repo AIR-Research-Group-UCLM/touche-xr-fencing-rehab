@@ -3008,26 +3008,28 @@ MonoBehaviour:
   head: {fileID: 1933774120}
   hand: {fileID: 1841669576}
   swordTip: {fileID: 1335707140}
-  istruzioniText: {fileID: 1122313577}
+  instructionsText: {fileID: 1122313577}
   arrowMaterial: {fileID: 2100000, guid: 24d109c02794d074ca6885543d4f0f6b, type: 2}
   arrowDistance: 0.9
   arrowScale: 1
   arrowColor: {r: 1, g: 0.21706726, b: 0.10196078, a: 1}
   prepareSeconds: 4
   repCountdownSeconds: 3
-  testoPreparati: 'Get ready: take your guard position'
-  testoGuardia: Take your guard and hold still
-  testoPreparatiEstensione: Get ready to extend
-  testoTornaGuardia: Return to guard
-  testoAvanti: Extend FORWARD as far as you can and hold the position
-  testoQuarta: Extend UP and to the LEFT and hold the position
-  testoSesta: Extend UP and to the RIGHT and hold the position
-  testoOttava: Extend DOWN and to the RIGHT and hold the position
-  testoSettima: Extend DOWN and to the LEFT and hold the position
-  testoSchivata: Lean BACK with your torso and hold the position
-  testoRegistrato: Recorded
-  testoFine: Calibration complete
-  testoSoggetto: 'SUBJECT: {0}
+  explorationDuration: 8
+  recordedPauseSeconds: 1.5
+  prepareText: 'Prepare: get into guard position'
+  guardText: Get into guard position and stay still
+  prepareExtensionText: Get ready to reach as far as possible
+  returnToGuardText: Return to guard position
+  forwardText: Reach FORWARD as far as you can
+  highInsideText: Reach HIGH INSIDE (top-left) as far as you can
+  highOutsideText: Reach HIGH OUTSIDE (top-right) as far as you can
+  lowOutsideText: Reach LOW OUTSIDE (bottom-right) as far as you can
+  lowInsideText: Reach LOW INSIDE (bottom-left) as far as you can
+  backText: Lean your TORSO BACKWARD as far as you can
+  recordedText: Recorded!
+  finishedText: Calibration completed
+  subjectText: 'SUBJECT: {0}
 
 
     B = next subject
@@ -3044,9 +3046,6 @@ MonoBehaviour:
   confirmSubjectButton: 8192
   holdRadius: 0.02
   holdDuration: 1.5
-  minReachDistance: 0.2
-  minBackwardLean: 0.05
-  repsPerDirection: 3
   restartButton: 1
 --- !u!1 &445975917
 GameObject:
@@ -3478,6 +3477,7 @@ MonoBehaviour:
   difficultyLevel: 0
   gameModeForDifficulty: 
   sceneToLoad: Menu
+  handToSet: 0
   activatorTag: Sword_tip
   activatorName: Sword
   showOnlyAfterCalibration: 1
@@ -8047,7 +8047,7 @@ GameObject:
   - component: {fileID: 1122313578}
   - component: {fileID: 1122313577}
   m_Layer: 5
-  m_Name: IstruzioniText
+  m_Name: instructionsText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

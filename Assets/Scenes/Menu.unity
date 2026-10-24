@@ -2900,6 +2900,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GhostPlayer
   playerHead: {fileID: 1333925314}
   ghostPrefab: {fileID: 3517445852377908484, guid: 15c3c0db60cb14342ad345fcade16f54, type: 3}
+  tracker: {fileID: 0}
+  headRotationOffset: {x: 0, y: 0, z: 0}
 --- !u!4 &266399798
 Transform:
   m_ObjectHideFlags: 0
@@ -3248,6 +3250,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BalloonGame
   spawner: {fileID: 594188879}
+  tracker: {fileID: 0}
 --- !u!1 &301652144
 GameObject:
   m_ObjectHideFlags: 0
@@ -11568,6 +11571,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RingCatchGame
   spawner: {fileID: 1732463890}
+  tracker: {fileID: 0}
 --- !u!1 &1105975050
 GameObject:
   m_ObjectHideFlags: 0
@@ -12858,6 +12862,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RingGame
   spawner: {fileID: 1290090888}
+  tracker: {fileID: 0}
 --- !u!1 &1260418379
 GameObject:
   m_ObjectHideFlags: 0
