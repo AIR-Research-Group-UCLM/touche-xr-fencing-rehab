@@ -34,10 +34,10 @@ public class MenuButton : MonoBehaviour
     private float cooldownDuration = 0.6f;
 
 
-    [Header("Visibility")]
-    [Tooltip("If active, the button is hidden until a valid calibration exists for this session.")]
-    public bool showOnlyAfterCalibration = false;
-    public float appearDelay = 1f;
+    // [Header("Visibility")]
+    // [Tooltip("If active, the button is hidden until a valid calibration exists for this session.")]
+    // public bool showOnlyAfterCalibration = false;
+    // public float appearDelay = 1f;
 
     [Header("Safety & Calibration")]
     [Tooltip("If active, the button won't work unless there is a valid calibration for this session.")]
@@ -63,30 +63,30 @@ public class MenuButton : MonoBehaviour
         col = GetComponent<Collider>();
     }
 
-    void Start()
-    {
-        if (showOnlyAfterCalibration)
-        {
-            SetVisible(false);
-        }
-    }
+    // void Start()
+    // {
+    //     if (showOnlyAfterCalibration)
+    //     {
+    //         SetVisible(false);
+    //     }
+    // }
 
-    void Update()
-    {
-        if (showOnlyAfterCalibration && !visible)
-        {
-            if (CalibrationSession.IsValidForThisSession())
-            {
-                if (readySince < 0f) readySince = Time.time;
-                if (Time.time - readySince >= appearDelay)
-                    SetVisible(true);
-            }
-            else
-            {
-                readySince = -1f;
-            }
-        }
-    }
+    // void Update()
+    // {
+    //     if (showOnlyAfterCalibration && !visible)
+    //     {
+    //         if (CalibrationSession.IsValidForThisSession())
+    //         {
+    //             if (readySince < 0f) readySince = Time.time;
+    //             if (Time.time - readySince >= appearDelay)
+    //                 SetVisible(true);
+    //         }
+    //         else
+    //         {
+    //             readySince = -1f;
+    //         }
+    //     }
+    // }
 
     void OnTriggerEnter(Collider other)
     {

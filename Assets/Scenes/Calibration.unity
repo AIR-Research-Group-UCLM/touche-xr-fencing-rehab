@@ -2605,7 +2605,7 @@ GameObject:
   - component: {fileID: 406753183}
   - component: {fileID: 406753182}
   m_Layer: 5
-  m_Name: QuitText
+  m_Name: MainMenuText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2650,9 +2650,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Quit
-
-'
+  m_text: Return to main menu
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ff53359a6d1d0a1478db29ad86fc24ea, type: 2}
   m_sharedMaterial: {fileID: -2961436451978556213, guid: ff53359a6d1d0a1478db29ad86fc24ea, type: 2}
@@ -3009,6 +3007,7 @@ MonoBehaviour:
   hand: {fileID: 1841669576}
   swordTip: {fileID: 1335707140}
   instructionsText: {fileID: 1122313577}
+  mainMenuButton: {fileID: 513238719}
   arrowMaterial: {fileID: 2100000, guid: 24d109c02794d074ca6885543d4f0f6b, type: 2}
   arrowDistance: 0.9
   arrowScale: 1
@@ -3023,15 +3022,16 @@ MonoBehaviour:
   repCountdownSeconds: 3
   explorationDuration: 8
   recordedPauseSeconds: 1.5
+  finishedPauseSeconds: 2.5
   prepareText: 'Prepare: get into guard position'
   guardText: Get into guard position and stay still
-  prepareExtensionText: Get ready to reach as far as possible
+  prepareExtensionText: Get ready to reach the yellow sphere!
   returnToGuardText: Return to guard position
-  forwardText: Reach FORWARD as far as you can
-  highInsideText: Reach HIGH INSIDE (top-left) as far as you can
-  highOutsideText: Reach HIGH OUTSIDE (top-right) as far as you can
-  lowOutsideText: Reach LOW OUTSIDE (bottom-right) as far as you can
-  lowInsideText: Reach LOW INSIDE (bottom-left) as far as you can
+  forwardText: Reach FORWARD to the YELLOW SPHERE as far as you can!
+  highInsideText: Reach HIGH and LEFT to the YELLOW SPHERE as far as you can!
+  highOutsideText: Reach HIGH and RIGHT to the YELLOW SPHERE as far as you can!
+  lowOutsideText: Reach LOW and RIGHT to the YELLOW SPHERE as far as you can!
+  lowInsideText: Reach LOW and LEFT to the YELLOW SPHERE as far as you can!
   backText: Lean your TORSO BACKWARD as far as you can
   recordedText: Recorded!
   finishedText: Calibration completed
@@ -3364,7 +3364,7 @@ GameObject:
   - component: {fileID: 513238721}
   - component: {fileID: 513238725}
   m_Layer: 0
-  m_Name: QuitButton
+  m_Name: MainMenuButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3456,14 +3456,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 513238719}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: 0.20791169, z: 0, w: 0.9781476}
+  m_LocalPosition: {x: 0.77, y: 0.55, z: 1}
   m_LocalScale: {x: 0.29999998, y: 0.29999998, z: 0.07}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1399922092}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 24, z: 0}
 --- !u!114 &513238725
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3486,8 +3486,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword_tip
   activatorName: Sword
-  showOnlyAfterCalibration: 1
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting

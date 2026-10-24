@@ -9,8 +9,10 @@ public class CalibrationManager : MonoBehaviour
     public Transform hand;      // RightHandAnchor
     public Transform swordTip;  // Sword_tip
 
-    [Header("UI Instructions")]
+    [Header("UI Instructions & Navigation")]
     public TextMeshProUGUI instructionsText;
+    [Tooltip("Main menu button. Hidden during calibration and restored when completed.")]
+    public GameObject mainMenuButton;
 
     [Header("3D arrow indicator")]
     [Tooltip("Arrow material (recommended: URP/Unlit). If empty, I create one.")]
@@ -41,6 +43,7 @@ public class CalibrationManager : MonoBehaviour
     public float repCountdownSeconds = 3f;
     public float explorationDuration = 8f;
     public float recordedPauseSeconds = 1.5f;
+    public float finishedPauseSeconds = 2.5f;
 
     [Header("On-screen texts (English)")]
     [TextArea] public string prepareText = "Prepare: get into guard position";
@@ -52,7 +55,7 @@ public class CalibrationManager : MonoBehaviour
     [TextArea] public string highOutsideText = "Reach HIGH and RIGHT to the YELLOW SPHERE as far as you can!";
     [TextArea] public string lowOutsideText = "Reach LOW and RIGHT to the YELLOW SPHERE as far as you can!";
     [TextArea] public string lowInsideText = "Reach LOW and LEFT to the YELLOW SPHERE as far as you can!";
-    [TextArea] public string backText = "Lean your TORSO BACKWARD to the YELLOW SPHERE as far as you can!";
+    [TextArea] public string backText = "Lean your TORSO BACKWARD as far as you can!";
     [TextArea] public string recordedText = "Recorded!";
     [TextArea] public string finishedText = "Calibration completed";
 
@@ -166,6 +169,7 @@ public class CalibrationManager : MonoBehaviour
 
         ShowArrow(false);
         ShowTargetSphere(false, Vector3.zero);
+        if (mainMenuButton != null) mainMenuButton.SetActive(true);
         ShowSubjectPrompt();
     }
 
@@ -181,7 +185,7 @@ public class CalibrationManager : MonoBehaviour
 
         switch (phase)
         {
-            case Phase.Finished: break;
+            case Phase.Finished: UpdateFinished(); break;
             case Phase.SubjectSelect: UpdateSubjectSelect(); break;
             case Phase.Prepare: UpdatePrepare(); break;
             case Phase.WaitGuard: DetectGuardHold(); break;
@@ -217,6 +221,8 @@ public class CalibrationManager : MonoBehaviour
         {
             profile.subjectId = SubjectSession.SubjectId;
             Debug.Log("[Calibration] Subject confirmed: " + profile.subjectId);
+
+            if (mainMenuButton != null) mainMenuButton.SetActive(false);
 
             phase = Phase.Prepare;
             countdownTimer = prepareSeconds;
@@ -422,6 +428,16 @@ public class CalibrationManager : MonoBehaviour
         Debug.Log(summary);
 
         SetText(finishedText);
+        countdownTimer = finishedPauseSeconds;
+    }
+
+    private void UpdateFinished()
+    {
+        countdownTimer -= Time.deltaTime;
+        if (countdownTimer <= 0f)
+        {
+            RestartCalibration();
+        }
     }
 
     // Guard
