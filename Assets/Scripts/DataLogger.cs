@@ -62,11 +62,10 @@ public class DataLogger : MonoBehaviour
             currentTracker.ResetMetrics();
         }
 
-        string folderPath = RecordsPaths.Minigames;
-
         string timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
         string dominantHand = (HapticManager.instance != null && HapticManager.instance.dominantHand == DominantHand.Left) ? "Left" : "Right";
         string difficulty = DifficultyManager.instance != null ? DifficultyManager.instance.currentDifficulty.ToString() : "Normal";
+        string folderPath = RecordsPaths.GetMinigameDirectory(modeName, difficulty);
         filePath = Path.Combine(folderPath, $"Kinematics_{modeName}_{difficulty}_{dominantHand}_{timestamp}.csv");
         
         writer = new StreamWriter(filePath, false);

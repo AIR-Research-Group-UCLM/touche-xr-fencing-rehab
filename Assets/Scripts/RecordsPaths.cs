@@ -22,6 +22,25 @@ public static class RecordsPaths
     public static string Minigames { get { return Ensure(Path.Combine(Root, "Minigames")); } }
     public static string Ghosts { get { return Ensure(Path.Combine(Root, "Ghosts")); } }
 
+    public static string GetMinigameDirectory(string minigame, string difficulty)
+    {
+        string formattedMinigame = FormatGameName(minigame);
+
+        if (string.Equals(formattedMinigame, "Training", System.StringComparison.OrdinalIgnoreCase))
+        {
+            return Ensure(Path.Combine(Minigames, formattedMinigame));
+        }
+
+        string formattedDifficulty = string.IsNullOrEmpty(difficulty) ? "Normal" : difficulty;
+        return Ensure(Path.Combine(Minigames, formattedMinigame, formattedDifficulty));
+    }
+
+    private static string FormatGameName(string name)
+    {
+        if (string.IsNullOrEmpty(name)) return "Unknown";
+        return char.ToUpper(name[0]) + name.Substring(1);
+    }
+
     private static string Ensure(string path)
     {
         try
