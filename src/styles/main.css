@@ -659,6 +659,22 @@ td {
     transform: translateY(-2px);
 }
 
+/* POLAR INFO ICON */
+.polar-info-icon {
+    color: var(--accent-color);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    opacity: 0.75;
+}
+
+.polar-info-icon:hover {
+    opacity: 1;
+    color: #ffffff;
+    transform: scale(1.2);
+    text-shadow: 0 0 8px var(--accent-color);
+}
+
 /* MODAL */
 .modal {
     display: none;

@@ -401,6 +401,7 @@ export const UI = {
             cropStartVal: document.getElementById('cropStartVal'),
             cropEndVal: document.getElementById('cropEndVal'),
             metricsModal: document.getElementById('metricsModal'),
+            rotationModal: document.getElementById('rotationModal'),
             refHandRow: document.getElementById('refHandRow'),
             uploadText: document.getElementById('uploadText')
         };
@@ -432,7 +433,10 @@ export const UI = {
             }
         });
 
-        window.onclick = (e) => { if (e.target == els.metricsModal) UI.closeModal(); };
+        window.onclick = (e) => {
+            if (e.target == els.metricsModal) UI.closeModal();
+            if (e.target == els.rotationModal) UI.closeRotModal();
+        };
     },
 
     setupSidebar: () => {
@@ -637,5 +641,7 @@ export const UI = {
     },
 
     openModal: () => UI.els.metricsModal.style.display = 'block',
-    closeModal: () => UI.els.metricsModal.style.display = 'none'
+    closeModal: () => UI.els.metricsModal.style.display = 'none',
+    openRotModal: () => UI.els.rotationModal.style.display = 'block',
+    closeRotModal: () => UI.els.rotationModal.style.display = 'none'
 };

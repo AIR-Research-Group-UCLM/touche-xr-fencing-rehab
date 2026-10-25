@@ -169,7 +169,12 @@
                             <div id="position2DChart"></div>
                         </div>
                         <div class="sub-chart">
-                            <h3 class="panel-title" id="polarTitle">Polar Space (XY)</h3>
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 8px;">
+                                <h3 class="panel-title" id="polarTitle" style="margin-bottom: 0;">Polar Space (XY)</h3>
+                                <i class="fas fa-info-circle polar-info-icon" onclick="UI.openRotModal()"
+                                    title="Rotation Info (Roll, Yaw, Pitch)"></i>
+                            </div>
                             <div
                                 style="flex:1; position: relative; display: flex; justify-content: center; align-items: center; min-height: 0;">
                                 <canvas id="polarChart"></canvas>
@@ -248,7 +253,8 @@
                 head). Calculates mean, median, and standard deviation.</p>
 
             <h4>Goal</h4>
-            <p>Indicates whether the score goal set for the selected difficulty was reached.</p>
+            <p>Indicates whether the score goal set for the selected difficulty was reached (Easy: 10, Medium: 20, High:
+                40).</p>
 
             <h3 style="margin-top: 1.2rem; color: var(--accent-color); font-size: 1rem;">Rings Minigame</h3>
             <h4>Real vs. Valid Spawned Rings</h4>
@@ -269,7 +275,7 @@
 
             <h4>Goal</h4>
             <p>Indicates whether the score goal set for the selected difficulty was reached (Easy: 10, Medium: 15, High:
-                20 rings).</p>
+                20).</p>
 
             <h3 style="margin-top: 1.2rem; color: var(--accent-color); font-size: 1rem;">RingCatch Minigame</h3>
             <h4>Real vs. Valid Spawned Rings</h4>
@@ -279,7 +285,8 @@
 
             <h4>Hits & Misses</h4>
             <p><strong>Hits (Caught):</strong> Rings successfully intercepted and caught with the sword tip.
-                <strong>Misses:</strong> Rings that hit the ground without being intercepted.</p>
+                <strong>Misses:</strong> Rings that hit the ground without being intercepted.
+            </p>
 
             <h4>Hit Rate (%)</h4>
             <p>Accuracy percentage: (Hits / Valid Spawned Rings) * 100.</p>
@@ -293,8 +300,8 @@
                 parabolic peak or on descent.</p>
 
             <h4>Goal</h4>
-            <p>Indicates whether the score goal set for the selected difficulty was reached (Easy: 5, Medium: 15, High:
-                25 caught rings).</p>
+            <p>Indicates whether the score goal set for the selected difficulty was reached (Easy: 10, Medium: 15, High:
+                25).</p>
 
             <h3 style="margin-top: 1.2rem; color: var(--accent-color); font-size: 1rem;">Training Minigame (Ghost Fight)
             </h3>
@@ -318,6 +325,63 @@
             <h4>Dodge & Defense Temporal Timeline</h4>
             <p>Kinematic graph showing continuous trunk dodge displacement over time, highlighting successful parry
                 clashes (green markers) and received body hits (red markers).</p>
+        </div>
+    </div>
+
+    <div id="rotationModal" class="modal">
+        <div class="modal-content" style="max-width: 650px;">
+            <span class="close-modal" onclick="UI.closeRotModal()">&times;</span>
+            <h2>Angular Kinematics: Roll, Yaw & Pitch</h2>
+
+            <p style="margin-bottom: 1.2rem; color: #94a3b8; font-size: 0.9rem; line-height: 1.5;">
+                The polar chart visualizes the <strong>rotational frequency distribution</strong> (frames spent at each
+                angular orientation from -180° to +180°) corresponding to the active view plane:
+            </p>
+
+            <div
+                style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+                <h4
+                    style="margin-top: 0; color: var(--accent-color); font-size: 0.95rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-redo"></i> Z-Axis — Roll (XY Plane)
+                </h4>
+                <p style="margin-bottom: 0.4rem;"><strong>Biomechanical Motion:</strong> Rotation around the
+                    longitudinal (front-to-back) axis.</p>
+                <ul style="margin-bottom: 0;">
+                    <li><strong>Head:</strong> Lateral neck tilt towards the left or right shoulder.</li>
+                    <li><strong>Hand / Sword:</strong> Forearm pronation and supination (twisting the wrist to rotate
+                        the blade edge).</li>
+                </ul>
+            </div>
+
+            <div
+                style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+                <h4
+                    style="margin-top: 0; color: var(--primary-color); font-size: 0.95rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-arrows-alt-h"></i> Y-Axis — Yaw (XZ Plane)
+                </h4>
+                <p style="margin-bottom: 0.4rem;"><strong>Biomechanical Motion:</strong> Axial rotation around the
+                    vertical (up-and-down) axis.</p>
+                <ul style="margin-bottom: 0;">
+                    <li><strong>Head:</strong> Turning the head horizontally to look left or right.</li>
+                    <li><strong>Hand / Sword:</strong> Horizontal sweeping of the sword blade via radial and ulnar wrist
+                        deviation.</li>
+                </ul>
+            </div>
+
+            <div
+                style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 1rem;">
+                <h4
+                    style="margin-top: 0; color: var(--secondary-color); font-size: 0.95rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-arrows-alt-v"></i> X-Axis — Pitch (YZ Plane)
+                </h4>
+                <p style="margin-bottom: 0.4rem;"><strong>Biomechanical Motion:</strong> Tilt around the transverse
+                    (lateral side-to-side) axis.</p>
+                <ul style="margin-bottom: 0;">
+                    <li><strong>Head:</strong> Neck flexion and extension (looking upwards or downwards).</li>
+                    <li><strong>Hand / Sword:</strong> Wrist flexion and extension to point the sword tip up or down.
+                    </li>
+                </ul>
+            </div>
         </div>
     </div>
 </body>
