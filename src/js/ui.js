@@ -37,7 +37,7 @@ export const METRIC_DEFINITIONS = [
     {
         id: 'compRatio',
         block: 'general',
-        label: 'Compensation',
+        label: 'Trunk Involvement',
         value: (m) => `${m.compRatio.toFixed(1)}<span class="metric-unit">%</span>`
     },
 

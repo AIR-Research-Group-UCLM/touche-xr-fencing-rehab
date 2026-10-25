@@ -81,7 +81,7 @@
                         </div>
 
                         <div class="ref-hand-row" id="refHandRow">
-                            <span class="roi-label" style="width:auto">COMPENSATION REF.:</span>
+                            <span class="roi-label" style="width:auto">INVOLVEMENT REF.:</span>
                             <div class="ref-hand-selector">
                                 <label class="ref-label">
                                     <input type="radio" name="refHand" value="left" onchange="App.updateRefHand()">
@@ -153,11 +153,17 @@
                     </div>
                     <div class="viz-bottom">
                         <div class="sub-chart">
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 8px;">
-                                <h3 class="panel-title" id="timeEvolutionTitle" style="margin-bottom: 0;">Time Evolution</h3>
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 8px;">
+                                <h3 class="panel-title" id="timeEvolutionTitle" style="margin-bottom: 0;">Time Evolution
+                                </h3>
                                 <div id="timeChartModeControls" style="display: none; gap: 6px;">
-                                    <button class="plane-button active" id="btnChartXYZ" onclick="Charts.setTimeChartMode('xyz')" style="padding: 0.25rem 0.8rem; font-size: 0.75rem;">XYZ</button>
-                                    <button class="plane-button" id="btnChartTraining" onclick="Charts.setTimeChartMode('defense')" style="padding: 0.25rem 0.8rem; font-size: 0.75rem;">Dodge & Defense</button>
+                                    <button class="plane-button active" id="btnChartXYZ"
+                                        onclick="Charts.setTimeChartMode('xyz')"
+                                        style="padding: 0.25rem 0.8rem; font-size: 0.75rem;">XYZ</button>
+                                    <button class="plane-button" id="btnChartTraining"
+                                        onclick="Charts.setTimeChartMode('defense')"
+                                        style="padding: 0.25rem 0.8rem; font-size: 0.75rem;">Dodge & Defense</button>
                                 </div>
                             </div>
                             <div id="position2DChart"></div>
@@ -205,15 +211,20 @@
             <h4>Hand Displacement (m)</h4>
             <p>Total distance traveled by the hand.</p>
 
-            <h4>Compensation Ratio (%)</h4>
-            <p>Percentage of movement contributed by the body (head) relative to the reference hand in the forward axis
-                (Z).</p>
+            <h4>Trunk Involvement (%)</h4>
+            <p>Percentage of movement contributed by the trunk/head relative to the reference hand along the forward
+                axis (Z): <code>(Range Z Head / Range Z Hand) * 100</code>.</p>
+            <p><strong>Baseline expectations by minigame:</strong></p>
             <ul>
-                <li><strong>&lt; 50%:</strong> Dominant arm movement (static or standing without stepping).</li>
-                <li><strong>50% - 85%:</strong> Normal range for actions involving a step/lunge or natural inclination.
-                </li>
-                <li><strong>&gt; 90%:</strong> Excessive compensation (the patient advances almost exclusively with the
-                    trunk, with a rigid or locked arm).</li>
+                <li><strong>Defensive Guard (Training, ~15% - 30%):</strong> Actions rely primarily on blade parries
+                    from guard with minimal forward trunk displacement.</li>
+                <li><strong>Frontal Target Reach (Balloons &amp; Rings, ~30% - 50%):</strong> Standard reach combining
+                    full arm extension with moderate, natural trunk flexion.</li>
+                <li><strong>Dynamic Parabolic Interception (RingCatch, ~50% - 65%):</strong> Higher core engagement
+                    required to coordinate sword-tip position with descending ring arcs.</li>
+                <li><strong>Pathological Trunk Substitution (&gt; 80% - 90% across tasks):</strong> Excessive trunk
+                    compensation where the patient leans the whole body forward to substitute for reduced elbow
+                    extension, shoulder flexion, or spasticity.</li>
             </ul>
 
             <h4>Velocity Peaks (NVP)</h4>
@@ -242,41 +253,51 @@
             <h3 style="margin-top: 1.2rem; color: var(--accent-color); font-size: 1rem;">Rings Minigame</h3>
             <h4>Real vs. Valid Spawned Rings</h4>
             <p><strong>Real spawned rings:</strong> Total rings instantiated during the minigame.</p>
-            <p><strong>Valid spawned rings:</strong> Rings that reached a resolution (Hits + Misses), excluding rings in flight when session time ended.</p>
+            <p><strong>Valid spawned rings:</strong> Rings that reached a resolution (Hits + Misses), excluding rings in
+                flight when session time ended.</p>
 
             <h4>Hits & Misses</h4>
-            <p><strong>Hits:</strong> Rings successfully cut with the tip of the sword. <strong>Misses:</strong> Rings that passed behind the player (z &lt; -2.0 m) without being cut.</p>
+            <p><strong>Hits:</strong> Rings successfully cut with the tip of the sword. <strong>Misses:</strong> Rings
+                that passed behind the player (z &lt; -2.0 m) without being cut.</p>
 
             <h4>Hit Rate (%)</h4>
             <p>Accuracy percentage: (Hits / Valid Spawned Rings) * 100.</p>
 
             <h4>Impact Offset (Precision)</h4>
-            <p>Radial error in meters (Euclidean distance between sword tip and exact ring center at the moment of impact). Calculates mean, median, and standard deviation for cut rings.</p>
+            <p>Radial error in meters (Euclidean distance between sword tip and exact ring center at the moment of
+                impact). Calculates mean, median, and standard deviation for cut rings.</p>
 
             <h4>Goal</h4>
-            <p>Indicates whether the score goal set for the selected difficulty was reached (Easy: 10, Medium: 15, High: 20 rings).</p>
+            <p>Indicates whether the score goal set for the selected difficulty was reached (Easy: 10, Medium: 15, High:
+                20 rings).</p>
 
             <h3 style="margin-top: 1.2rem; color: var(--accent-color); font-size: 1rem;">RingCatch Minigame</h3>
             <h4>Real vs. Valid Spawned Rings</h4>
             <p><strong>Real spawned rings:</strong> Total rings tossed by the spawner during the session.</p>
-            <p><strong>Valid spawned rings:</strong> Rings that reached a resolution (Hits + Misses), excluding rings in the air when session time ended.</p>
+            <p><strong>Valid spawned rings:</strong> Rings that reached a resolution (Hits + Misses), excluding rings in
+                the air when session time ended.</p>
 
             <h4>Hits & Misses</h4>
-            <p><strong>Hits (Caught):</strong> Rings successfully intercepted and caught with the sword tip. <strong>Misses:</strong> Rings that hit the ground without being intercepted.</p>
+            <p><strong>Hits (Caught):</strong> Rings successfully intercepted and caught with the sword tip.
+                <strong>Misses:</strong> Rings that hit the ground without being intercepted.</p>
 
             <h4>Hit Rate (%)</h4>
             <p>Accuracy percentage: (Hits / Valid Spawned Rings) * 100.</p>
 
             <h4>Catch Distance (Extension)</h4>
-            <p>Forward distance along the Z-axis between sword tip and head at the moment of capture (|Z_tip - Z_head|). Measures full arm extension (~0.7–0.9 m) versus close to chest/guard (~0.2–0.4 m).</p>
+            <p>Forward distance along the Z-axis between sword tip and head at the moment of capture (|Z_tip - Z_head|).
+                Measures full arm extension (~0.7–0.9 m) versus close to chest/guard (~0.2–0.4 m).</p>
 
             <h4>Catch Height</h4>
-            <p>World Y-axis height where the ring was intercepted. Evaluates whether the patient intercepts at the parabolic peak or on descent.</p>
+            <p>World Y-axis height where the ring was intercepted. Evaluates whether the patient intercepts at the
+                parabolic peak or on descent.</p>
 
             <h4>Goal</h4>
-            <p>Indicates whether the score goal set for the selected difficulty was reached (Easy: 5, Medium: 15, High: 25 caught rings).</p>
+            <p>Indicates whether the score goal set for the selected difficulty was reached (Easy: 5, Medium: 15, High:
+                25 caught rings).</p>
 
-            <h3 style="margin-top: 1.2rem; color: var(--accent-color); font-size: 1rem;">Training Minigame (Ghost Fight)</h3>
+            <h3 style="margin-top: 1.2rem; color: var(--accent-color); font-size: 1rem;">Training Minigame (Ghost Fight)
+            </h3>
             <h4>Total Parries</h4>
             <p>Cumulative count of successful blade-on-blade defensive parries executed against the ghost's attacks.</p>
 
@@ -284,16 +305,19 @@
             <p>Cumulative count of incoming ghost attacks that made contact with the player's body.</p>
 
             <h4>Defense Ratio (%)</h4>
-            <p>Overall defensive success rate: [Total Parries / (Total Parries + Hits Received)] * 100. Evaluates defensive efficiency in neutralizing incoming attacks.</p>
+            <p>Overall defensive success rate: [Total Parries / (Total Parries + Hits Received)] * 100. Evaluates
+                defensive efficiency in neutralizing incoming attacks.</p>
 
             <h4>Trunk Dodge Distance (m)</h4>
-            <p>Continuous displacement signal (at 30 Hz) capturing backward retraction of the head/trunk relative to the baseline guard stance. Reflects dynamic core stability and postural evasion.</p>
+            <p>Continuous displacement signal (at 30 Hz) capturing backward retraction of the head/trunk relative to the
+                baseline guard stance. Reflects dynamic core stability and postural evasion.</p>
 
             <h4>Peak Trunk Dodge (m)</h4>
             <p>Maximum backward retraction amplitude reached by the trunk during the session.</p>
 
             <h4>Dodge & Defense Temporal Timeline</h4>
-            <p>Kinematic graph showing continuous trunk dodge displacement over time, highlighting successful parry clashes (green markers) and received body hits (red markers).</p>
+            <p>Kinematic graph showing continuous trunk dodge displacement over time, highlighting successful parry
+                clashes (green markers) and received body hits (red markers).</p>
         </div>
     </div>
 </body>
