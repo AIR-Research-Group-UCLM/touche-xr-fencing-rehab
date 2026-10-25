@@ -22,7 +22,7 @@ public class SwordClash : MonoBehaviour
 
                 if (HapticManager.instance != null)
                 {
-                    HapticManager.instance.TriggerVibration(1f, 0.8f, 0.1f, OVRInput.Controller.RTouch);
+                    HapticManager.instance.TriggerSwordClash();
                 }
 
                 lastClashTime = Time.time;

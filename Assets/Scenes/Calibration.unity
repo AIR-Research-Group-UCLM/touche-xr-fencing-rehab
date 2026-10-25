@@ -585,7 +585,7 @@ MonoBehaviour:
   passthroughLayer: {fileID: 55063791}
   mainCamera: {fileID: 0}
   environmentObjects:
-  - {fileID: 0}
+  - {fileID: 103310345}
   forceMROnInEditor: 0
 --- !u!4 &77320026
 Transform:
@@ -3197,12 +3197,8 @@ MonoBehaviour:
     = confirm and start'
   subjectId: S01
   showSubjectInText: 1
-  nextSubjectButton: 2
-  prevSubjectButton: 1
-  confirmSubjectButton: 8192
   holdRadius: 0.02
   holdDuration: 1.5
-  restartButton: 1
 --- !u!4 &436635698 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7620247066483596762, guid: 04e6b5ee029897a4395f4ca1ff4a3cb8, type: 3}
@@ -14084,6 +14080,42 @@ MonoBehaviour:
   dominantHand: 0
   rightHandObject: {fileID: 1841669575}
   leftHandObject: {fileID: 2095465564}
+  balloonPopHaptic:
+    frequency: 1
+    amplitude: 1
+    duration: 0.1
+  weaponReloadHaptic:
+    frequency: 0.3
+    amplitude: 0.5
+    duration: 0.2
+  ringTouchHaptic:
+    frequency: 0.6
+    amplitude: 0.8
+    duration: 0.15
+  ringCaughtHaptic:
+    frequency: 0.6
+    amplitude: 0.8
+    duration: 0.15
+  swordClashHaptic:
+    frequency: 1
+    amplitude: 0.8
+    duration: 0.1
+  buttonClickHaptic:
+    frequency: 0.5
+    amplitude: 0.5
+    duration: 0.1
+  playerHitHaptic:
+    frequency: 1
+    amplitude: 1
+    duration: 0.4
+  recordingStartHaptic:
+    frequency: 0.5
+    amplitude: 0.5
+    duration: 0.2
+  recordingEndHaptic:
+    frequency: 0.5
+    amplitude: 0.5
+    duration: 0.5
 --- !u!1 &1857243709
 GameObject:
   m_ObjectHideFlags: 0

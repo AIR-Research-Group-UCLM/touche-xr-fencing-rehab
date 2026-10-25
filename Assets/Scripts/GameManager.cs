@@ -66,7 +66,7 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        if (OVRInput.Get(OVRInput.RawButton.B))
+        if (OVRInput.Get(OVRInput.RawButton.B) || OVRInput.Get(OVRInput.RawButton.Y))
         {
             buttonTimer += Time.deltaTime;
 

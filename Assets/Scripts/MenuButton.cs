@@ -98,7 +98,7 @@ public class MenuButton : MonoBehaviour
 
         if (HapticManager.instance != null)
         {
-            HapticManager.instance.TriggerVibration(0.5f, 0.5f, 0.1f);
+            HapticManager.instance.TriggerButtonClick();
         }
 
         if (statusLabel != null) statusLabel.ShowTemporarily();

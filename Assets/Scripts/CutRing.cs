@@ -9,6 +9,11 @@ public class CutRing : MonoBehaviour
             Vector3 ringCenter = other.bounds.center;
             float impactOffset = Vector3.Distance(transform.position, ringCenter);
 
+            if (HapticManager.instance != null)
+            {
+                HapticManager.instance.TriggerRingTouch();
+            }
+            
             if (RingMetricsTracker.instance != null)
             {
                 RingMetricsTracker.instance.OnRingHit(impactOffset);

@@ -65,7 +65,7 @@ public class CalibrationManager : MonoBehaviour
     [Tooltip("Subject selection screen. {0} is replaced with the current ID (e.g. S03).")]
     [TextArea]
     public string subjectText =
-        "SUBJECT: {0}\n\nB = next subject\nA = previous subject\n\nTRIGGER = confirm and start";
+        "SUBJECT: {0}\n\nB / Y = next subject\nA / X = previous subject\n\nTRIGGER = confirm and start";
 
     [Header("Subject data")]
     [Tooltip("Initial value on first app launch.")]
@@ -73,20 +73,9 @@ public class CalibrationManager : MonoBehaviour
     [Tooltip("Shows the subject ID across all screens.")]
     public bool showSubjectInText = true;
 
-    [Header("Subject selection buttons (right controller)")]
-    [Tooltip("Next subject - B on the right controller")]
-    public OVRInput.Button nextSubjectButton = OVRInput.Button.Two;      // B (right)
-    [Tooltip("Previous subject - A on the right controller")]
-    public OVRInput.Button prevSubjectButton = OVRInput.Button.One;      // A (right)
-    [Tooltip("Confirm the subject and start the calibration - right index trigger")]
-    public OVRInput.Button confirmSubjectButton = OVRInput.Button.PrimaryIndexTrigger;
-
     [Header("Exploration & Guard parameters")]
     public float holdRadius = 0.04f;
     public float holdDuration = 1.5f;
-
-    [Header("Restart (test)")]
-    public OVRInput.Button restartButton = OVRInput.Button.One;
 
     // Sequence of directions
     private class Step
@@ -186,7 +175,7 @@ public class CalibrationManager : MonoBehaviour
     {
         if (profile == null) return;
 
-        if (phase != Phase.SubjectSelect && OVRInput.GetDown(restartButton))
+        if (phase != Phase.SubjectSelect && (OVRInput.GetDown(OVRInput.RawButton.B) || OVRInput.GetDown(OVRInput.RawButton.Y)))
         {
             RestartCalibration();
             return;
@@ -212,21 +201,21 @@ public class CalibrationManager : MonoBehaviour
 
     private void UpdateSubjectSelect()
     {
-        if (OVRInput.GetDown(nextSubjectButton))
+        if (OVRInput.GetDown(OVRInput.RawButton.B) || OVRInput.GetDown(OVRInput.RawButton.Y))
         {
             SubjectSession.Next();
             ShowSubjectPrompt();
             return;
         }
 
-        if (OVRInput.GetDown(prevSubjectButton))
+        if (OVRInput.GetDown(OVRInput.RawButton.A) || OVRInput.GetDown(OVRInput.RawButton.X))
         {
             SubjectSession.Previous();
             ShowSubjectPrompt();
             return;
         }
 
-        if (OVRInput.GetDown(confirmSubjectButton))
+        if (OVRInput.GetDown(OVRInput.RawButton.RIndexTrigger) || OVRInput.GetDown(OVRInput.RawButton.LIndexTrigger))
         {
             profile.subjectId = SubjectSession.SubjectId;
             Debug.Log("[Calibration] Subject confirmed: " + profile.subjectId);
