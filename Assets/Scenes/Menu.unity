@@ -177,8 +177,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -559,8 +557,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -1347,8 +1343,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -2004,8 +1998,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -3309,8 +3301,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -5246,8 +5236,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -5489,8 +5477,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -7399,8 +7385,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -8967,8 +8951,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -10282,8 +10264,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -10733,7 +10713,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1000373241
 Transform:
   m_ObjectHideFlags: 0
@@ -11441,8 +11421,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -11732,8 +11710,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -12144,7 +12120,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1195775134
 Transform:
   m_ObjectHideFlags: 0
@@ -12223,8 +12199,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -12366,8 +12340,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -12895,6 +12867,42 @@ MonoBehaviour:
   dominantHand: 0
   rightHandObject: {fileID: 44809730}
   leftHandObject: {fileID: 335823640}
+  balloonPopHaptic:
+    frequency: 1
+    amplitude: 1
+    duration: 0.1
+  weaponReloadHaptic:
+    frequency: 0.3
+    amplitude: 0.5
+    duration: 0.2
+  ringTouchHaptic:
+    frequency: 0.6
+    amplitude: 0.8
+    duration: 0.15
+  ringCaughtHaptic:
+    frequency: 0.6
+    amplitude: 0.8
+    duration: 0.15
+  swordClashHaptic:
+    frequency: 1
+    amplitude: 0.8
+    duration: 0.1
+  buttonClickHaptic:
+    frequency: 0.5
+    amplitude: 0.5
+    duration: 0.1
+  playerHitHaptic:
+    frequency: 1
+    amplitude: 1
+    duration: 0.4
+  recordingStartHaptic:
+    frequency: 0.5
+    amplitude: 0.5
+    duration: 0.2
+  recordingEndHaptic:
+    frequency: 0.5
+    amplitude: 0.5
+    duration: 0.5
 --- !u!4 &1260418381
 Transform:
   m_ObjectHideFlags: 0
@@ -13577,8 +13585,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -14351,8 +14357,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -14602,7 +14606,7 @@ Transform:
   m_GameObject: {fileID: 1417101925}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.4, y: 0, z: 0}
+  m_LocalPosition: {x: -0.2, y: 0, z: 0}
   m_LocalScale: {x: 0.29999998, y: 0.29999998, z: 0.07}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -14709,8 +14713,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -15692,8 +15694,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -15835,8 +15835,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -15978,8 +15976,6 @@ MonoBehaviour:
   handToSet: 1
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -16251,8 +16247,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -16676,8 +16670,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -16819,8 +16811,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -17727,7 +17717,7 @@ Transform:
   m_GameObject: {fileID: 1688546955}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.2, y: 0, z: 0}
   m_LocalScale: {x: 0.29999998, y: 0.29999998, z: 0.07}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -17756,8 +17746,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -17899,8 +17887,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -18075,8 +18061,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -18843,8 +18827,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -18986,8 +18968,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -21000,8 +20980,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1927211501}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.8, y: 0, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.6, y: 0, z: 0}
   m_LocalScale: {x: 0.29999998, y: 0.29999998, z: 0.07}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -21108,8 +21088,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -21455,8 +21433,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -21520,8 +21496,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -21889,8 +21863,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -22469,8 +22441,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -22907,8 +22877,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -23152,8 +23120,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -23699,8 +23665,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2086862761}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.39999998, y: 0, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.6, y: 0, z: 0}
   m_LocalScale: {x: 0.29999998, y: 0.29999998, z: 0.07}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -23807,8 +23773,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting
@@ -23872,8 +23836,6 @@ MonoBehaviour:
   handToSet: 0
   activatorTag: Sword
   activatorName: 
-  showOnlyAfterCalibration: 0
-  appearDelay: 1
   requiresCalibration: 0
   messageText: {fileID: 0}
   missingCalibrationMessage: Calibration required before starting

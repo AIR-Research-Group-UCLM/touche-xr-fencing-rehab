@@ -97,12 +97,12 @@ public class BalloonSpawner : MonoBehaviour
                 break;
             case DifficultyLevel.Medium:
                 timeBetweenSpawns = 2f;
-                rangeX = 0.8f;
+                rangeX = 0.7f;
                 distancePercent = 0.75f;
                 break;
             case DifficultyLevel.High:
                 timeBetweenSpawns = 1f;
-                rangeX = 1.2f;
+                rangeX = 1f;
                 distancePercent = 1f;
                 break;
         }

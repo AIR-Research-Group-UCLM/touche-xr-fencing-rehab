@@ -258,7 +258,7 @@ public class GameManager : MonoBehaviour
         }
         else if (currentGame == ringCatchGame)
         {
-            if (diff == DifficultyLevel.Easy) return 5;
+            if (diff == DifficultyLevel.Easy) return 10;
             if (diff == DifficultyLevel.Medium) return 15;
             return 25;
         }

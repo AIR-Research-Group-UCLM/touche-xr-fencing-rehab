@@ -41,7 +41,7 @@ public class RingCatchSpawner : MonoBehaviour
                 upwardForce = 5f;
                 break;
             case DifficultyLevel.Medium:
-                timeBetweenSpawns = 3f;
+                timeBetweenSpawns = 2.5f;
                 spawnRangeX = 1.5f;
                 forwardForce = 5f;
                 upwardForce = 5f;

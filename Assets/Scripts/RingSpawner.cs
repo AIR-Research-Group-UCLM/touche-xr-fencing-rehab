@@ -31,6 +31,7 @@ public class RingSpawner : MonoBehaviour
 
     private bool isSpawning = false;
     private float currentRingSpeed = 1.5f;
+    private Vector3 spawnOrigin;
 
     void Start()
     {
@@ -40,6 +41,10 @@ public class RingSpawner : MonoBehaviour
             if (g != null) head = g.transform;
             else if (Camera.main != null) head = Camera.main.transform;
         }
+
+        spawnOrigin = (head != null) 
+            ? head.position 
+            : new Vector3(transform.position.x, spawnHeightY, transform.position.z);
 
         LoadReach();
     }
@@ -91,10 +96,6 @@ public class RingSpawner : MonoBehaviour
 
         if (foundValid)
         {
-            // The bounds might be slightly asymmetrical, which is expected and good for rehab.
-            // If the patient has hemiplegia, one side will naturally have a smaller magnitude.
-            // We ensure we don't accidentally flip them if they are both positive/negative, 
-            // though normally one is negative (left) and one is positive (right).
             currentMinX = Mathf.Min(0, minX); 
             currentMaxX = Mathf.Max(0, maxX);
             currentMinY = Mathf.Min(0, minY);
@@ -112,6 +113,11 @@ public class RingSpawner : MonoBehaviour
         ApplyDifficultySettings();
         if (!isSpawning)
         {
+            if (head != null)
+            {
+                spawnOrigin = head.position;
+            }
+
             isSpawning = true;
             StartCoroutine(SpawnRoutine());
         }
@@ -135,7 +141,7 @@ public class RingSpawner : MonoBehaviour
                 break;
             case DifficultyLevel.High:
                 timeBetweenSpawns = 1f;
-                reachPercent = 1.0f;
+                reachPercent = 0.9f;
                 currentRingSpeed = 2.5f;
                 break;
         }
@@ -185,18 +191,9 @@ public class RingSpawner : MonoBehaviour
         float maxBoundY = currentMaxY * reachPercent;
         float randomY = Random.Range(minBoundY, maxBoundY);
 
-        // For the Ring Game, we do NOT use the head's rotation. Rings always come from absolute forward.
         forwardDir = Vector3.forward;
         Vector3 rightDir = Vector3.right;
 
-        if (head == null)
-        {
-            return new Vector3(transform.position.x + randomX, spawnHeightY + randomY, spawnDistanceZ);
-        }
-
-        // Head position for origin, but absolute forward/right directions
-        Vector3 origin = new Vector3(head.position.x, head.position.y, head.position.z);
-        
-        return origin + forwardDir * spawnDistanceZ + rightDir * randomX + Vector3.up * randomY;
+        return spawnOrigin + forwardDir * spawnDistanceZ + rightDir * randomX + Vector3.up * randomY;
     }
 }
