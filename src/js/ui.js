@@ -487,27 +487,11 @@ export const UI = {
     updateFileInfoBadge: () => {
         const badge = document.getElementById('fileInfoBadge');
         if (!badge) return;
-        if (!AppState.gameMode && !AppState.difficulty) {
-            badge.style.display = 'none';
-            return;
-        }
         badge.style.display = 'flex';
-        const gEl = document.getElementById('badgeGameMode');
-        const dEl = document.getElementById('badgeDifficulty');
-        const hEl = document.getElementById('badgeHand');
-
-        if (gEl) {
-            gEl.textContent = AppState.gameMode || '';
-            gEl.style.display = AppState.gameMode ? 'inline-block' : 'none';
-        }
-        if (dEl) {
-            dEl.textContent = AppState.difficulty || '';
-            dEl.style.display = AppState.difficulty ? 'inline-block' : 'none';
-        }
-        if (hEl) {
-            hEl.textContent = AppState.handLabel ? AppState.handLabel.toUpperCase() : '';
-            hEl.style.display = AppState.handLabel ? 'inline-block' : 'none';
-        }
+        document.getElementById('badgeSubject').textContent = `Subject: ${AppState.subjectId}`;
+        document.getElementById('badgeGameMode').textContent = AppState.gameMode || '';
+        document.getElementById('badgeDifficulty').textContent = AppState.difficulty || '';
+        document.getElementById('badgeHand').textContent = (AppState.handLabel || '').toUpperCase();
     },
 
     renderMetrics: (m) => {

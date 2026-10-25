@@ -80,6 +80,12 @@ body {
     text-transform: uppercase;
 }
 
+.badge-tag.subject {
+    background: rgba(245, 158, 11, 0.2);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: #fbbf24;
+}
+
 .badge-tag.game {
     background: rgba(84, 130, 255, 0.2);
     border: 1px solid rgba(84, 130, 255, 0.4);

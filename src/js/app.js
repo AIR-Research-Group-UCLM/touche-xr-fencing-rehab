@@ -22,13 +22,6 @@ export const App = {
         const reader = new FileReader();
         reader.onload = (e) => {
             App.parseCSV(e.target.result);
-            if (!AppState.gameMode && AppState.csvData.length > 0) {
-                const first = AppState.csvData[0];
-                if (first['TotalParries'] !== undefined || first['DodgeDistance'] !== undefined) {
-                    AppState.gameMode = 'Training';
-                    AppState.timeChartMode = 'defense';
-                }
-            }
             const btnXYZ = document.getElementById('btnChartXYZ');
             const btnTraining = document.getElementById('btnChartTraining');
             if (btnXYZ && btnTraining) {
@@ -121,46 +114,23 @@ export const App = {
     },
 
     parseFileName: (fileName) => {
-        // Convention: Kinematics_gameMode_Difficulty_handUsed_timestamp.csv
-        const cleanName = fileName.replace(/\.csv$/i, '');
-        const parts = cleanName.split('_');
-
-        let gameMode = null;
-        let difficulty = null;
-        let side = 'right';
+        // Format: Kinematics_{SubjectID}_{gameMode}_{Difficulty}_{handUsed}_{timestamp}.csv
+        const parts = fileName.replace(/\.csv$/i, '').split('_');
 
         const knownModes = {
-            'balloons': 'Balloons',
-            'balloon': 'Balloons',
+            'balloons': 'Balloons', 'balloon': 'Balloons',
             'ringcatch': 'RingCatch',
-            'rings': 'Rings',
-            'ring': 'Rings',
+            'rings': 'Rings', 'ring': 'Rings',
             'training': 'Training'
         };
 
-        // If filename follows Kinematics_gameMode_Difficulty_handUsed_...
-        if (parts.length >= 4 && parts[0].toLowerCase() === 'kinematics') {
-            const rawMode = parts[1].toLowerCase();
-            gameMode = knownModes[rawMode] || (parts[1].charAt(0).toUpperCase() + parts[1].slice(1));
-            difficulty = parts[2].charAt(0).toUpperCase() + parts[2].slice(1).toLowerCase();
-            const rawHand = parts[3].toLowerCase();
-            if (rawHand.includes('left')) side = 'left';
-            else if (rawHand.includes('right')) side = 'right';
-        } else {
-            // Fallback keyword search for legacy or flexible file names
-            const lower = cleanName.toLowerCase();
-            if (lower.includes('ringcatch')) gameMode = 'RingCatch';
-            else if (lower.includes('rings') || lower.includes('ring')) gameMode = 'Rings';
-            else if (lower.includes('balloon')) gameMode = 'Balloons';
-            else if (lower.includes('training')) gameMode = 'Training';
-
-            const handMatch = fileName.match(/(left|right)/i);
-            if (handMatch) side = handMatch[1].toLowerCase();
-        }
+        const rawMode = (parts[2] || '').toLowerCase();
+        const side = (parts[4] || '').toLowerCase().includes('left') ? 'left' : 'right';
 
         AppState.fileName = fileName;
-        AppState.gameMode = gameMode;
-        AppState.difficulty = difficulty;
+        AppState.subjectId = parts[1] || '';
+        AppState.gameMode = knownModes[rawMode] || (parts[2] ? parts[2].charAt(0).toUpperCase() + parts[2].slice(1) : null);
+        AppState.difficulty = parts[3] ? parts[3].charAt(0).toUpperCase() + parts[3].slice(1).toLowerCase() : null;
         AppState.activeHand = side === 'left' ? 'LeftHand' : 'RightHand';
         AppState.handLabel = side === 'left' ? 'left hand' : 'right hand';
     },

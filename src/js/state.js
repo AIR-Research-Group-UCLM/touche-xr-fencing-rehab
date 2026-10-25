@@ -20,6 +20,7 @@ export const AppState = {
     activeHand: 'RightHand',
     handLabel: 'right hand',
 
+    subjectId: null, // e.g. 'S06'
     gameMode: null, // e.g. 'Balloons', 'Rings', 'RingCatch', 'Training'
     difficulty: null,
     fileName: '',
