@@ -98,12 +98,12 @@ public class BalloonSpawner : MonoBehaviour
             case DifficultyLevel.Medium:
                 timeBetweenSpawns = 2f;
                 rangeX = 0.8f;
-                distancePercent = 0.66f;
+                distancePercent = 0.75f;
                 break;
             case DifficultyLevel.High:
                 timeBetweenSpawns = 1f;
                 rangeX = 1.2f;
-                distancePercent = 0.85f;
+                distancePercent = 1f;
                 break;
         }
         Debug.Log($"[BalloonSpawner] Applied {DifficultyManager.instance.currentDifficulty} difficulty: {timeBetweenSpawns}s spawn rate, {rangeX}m range, {distancePercent} distance multiplier");

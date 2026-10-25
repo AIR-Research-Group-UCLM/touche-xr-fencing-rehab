@@ -5,12 +5,17 @@ using TMPro;
 public class CalibrationManager : MonoBehaviour
 {
     [Header("Tracking references (drag them from the Hierarchy)")]
-    public Transform head;      // CenterEyeAnchor
-    public Transform hand;      // RightHandAnchor
-    public Transform swordTip;  // Sword_tip
+    public Transform head;
+    public Transform hand;
+    public Transform swordTip;
+    [Header("Left Hand references (used if left hand is selected)")]
+    public Transform leftHand;
+    public Transform leftSwordTip;
 
-    [Header("UI Instructions")]
-    public TextMeshProUGUI istruzioniText;
+    [Header("UI Instructions & Navigation")]
+    public TextMeshProUGUI instructionsText;
+    [Tooltip("Main menu button. Hidden during calibration and restored when completed.")]
+    public GameObject mainMenuButton;
 
     [Header("3D arrow indicator")]
     [Tooltip("Arrow material (recommended: URP/Unlit). If empty, I create one.")]
@@ -22,35 +27,50 @@ public class CalibrationManager : MonoBehaviour
     [Tooltip("Color used if the material is not assigned")]
     public Color arrowColor = new Color(1f, 0.82f, 0.1f);
 
+    [Header("Target Sphere (Reference Target)")]
+    [Tooltip("Reference sphere prefab that the user tries to touch (drag from project). If not assigned, no sphere appears.")]
+    public GameObject targetSpherePrefab;
+    [Tooltip("Target position for Forward Central")]
+    public Vector3 targetForwardCentral = new Vector3(0f, 1.25f, 2.5f);
+    [Tooltip("Target position for High Inside (top-left)")]
+    public Vector3 targetHighInside = new Vector3(-1f, 2.5f, 2.5f);
+    [Tooltip("Target position for High Outside (top-right)")]
+    public Vector3 targetHighOutside = new Vector3(1f, 2.5f, 2.5f);
+    [Tooltip("Target position for Low Inside (bottom-left)")]
+    public Vector3 targetLowInside = new Vector3(-1f, 0f, 2.5f);
+    [Tooltip("Target position for Low Outside (bottom-right)")]
+    public Vector3 targetLowOutside = new Vector3(1f, 0f, 2.5f);
+
     [Header("Timings (seconds)")]
     public float prepareSeconds = 4f;
     public float repCountdownSeconds = 3f;
+    public float explorationDuration = 8f;
+    public float recordedPauseSeconds = 1.5f;
+    public float finishedPauseSeconds = 2.5f;
 
-    [Header("On-screen texts (editable for language)")]
-    [TextArea] public string testoPreparati = "Preparati: mettiti in posizione di guardia";
-    [TextArea] public string testoGuardia = "Mettiti in guardia e resta fermo";
-    [TextArea] public string testoPreparatiEstensione = "Preparati a estenderti";
-    [TextArea] public string testoTornaGuardia = "Torna in guardia";
-    [TextArea] public string testoAvanti = "Estenditi in AVANTI piu' che puoi e mantieni la posizione";
-    [TextArea] public string testoQuarta = "Estenditi in ALTO a SINISTRA e mantieni la posizione";
-    [TextArea] public string testoSesta = "Estenditi in ALTO a DESTRA e mantieni la posizione";
-    [TextArea] public string testoOttava = "Estenditi in BASSO a DESTRA e mantieni la posizione";
-    [TextArea] public string testoSettima = "Estenditi in BASSO a SINISTRA e mantieni la posizione";
-    [TextArea] public string testoSchivata = "Portati INDIETRO col BUSTO e mantieni la posizione";
-    [TextArea] public string testoRegistrato = "Registrato";
-    [TextArea] public string testoFine = "Calibrazione completata";
+    [Header("On-screen texts (English)")]
+    [TextArea] public string prepareText = "Prepare: get into guard position";
+    [TextArea] public string guardText = "Get into guard position and stay still";
+    [TextArea] public string prepareExtensionText = "Get ready to reach the yellow sphere!";
+    [TextArea] public string returnToGuardText = "Return to guard position";
+    [TextArea] public string forwardText = "Reach FORWARD to the YELLOW SPHERE as far as you can!";
+    [TextArea] public string highInsideText = "Reach HIGH and LEFT to the YELLOW SPHERE as far as you can!";
+    [TextArea] public string highOutsideText = "Reach HIGH and RIGHT to the YELLOW SPHERE as far as you can!";
+    [TextArea] public string lowOutsideText = "Reach LOW and RIGHT to the YELLOW SPHERE as far as you can!";
+    [TextArea] public string lowInsideText = "Reach LOW and LEFT to the YELLOW SPHERE as far as you can!";
+    [TextArea] public string backText = "Lean your TORSO BACKWARD as far as you can!";
+    [TextArea] public string recordedText = "Recorded!";
+    [TextArea] public string finishedText = "Calibration completed";
 
     [Tooltip("Subject selection screen. {0} is replaced with the current ID (e.g. S03).")]
     [TextArea]
-    public string testoSoggetto =
+    public string subjectText =
         "SUBJECT: {0}\n\nB = next subject\nA = previous subject\n\nTRIGGER = confirm and start";
 
     [Header("Subject data")]
-    [Tooltip("Valore di partenza al primo avvio dell'app. Durante la sessione l'ID si sceglie " +
-             "nel visore all'inizio della calibrazione, non da qui.")]
+    [Tooltip("Initial value on first app launch.")]
     public string subjectId = "S01";
-    [Tooltip("Mostra l'ID soggetto in tutte le schermate: utile per accorgersi subito " +
-             "se si e' dimenticato di cambiarlo fra un partecipante e l'altro.")]
+    [Tooltip("Shows the subject ID across all screens.")]
     public bool showSubjectInText = true;
 
     [Header("Subject selection buttons (right controller)")]
@@ -61,14 +81,9 @@ public class CalibrationManager : MonoBehaviour
     [Tooltip("Confirm the subject and start the calibration - right index trigger")]
     public OVRInput.Button confirmSubjectButton = OVRInput.Button.PrimaryIndexTrigger;
 
-    [Header("Hold parameters")]
-    public float holdRadius = 0.02f;
+    [Header("Exploration & Guard parameters")]
+    public float holdRadius = 0.04f;
     public float holdDuration = 1.5f;
-    [Tooltip("Minimum hand distance from the guard to accept a recording (meters)")]
-    public float minReachDistance = 0.20f;
-    [Tooltip("Minimum head backward movement to accept the dodge (meters)")]
-    public float minBackwardLean = 0.05f;
-    public int repsPerDirection = 3;
 
     [Header("Restart (test)")]
     public OVRInput.Button restartButton = OVRInput.Button.One;
@@ -82,12 +97,13 @@ public class CalibrationManager : MonoBehaviour
         public bool showArrow;
         public bool placement;
         public bool useHead;
+        public bool showTargetSphere;
     }
     private List<Step> sequence;
     private int currentStepIndex;
 
     // Internal state
-    private enum Phase { SubjectSelect, Prepare, WaitGuard, RepCountdown, WaitExtension, Finished }
+    private enum Phase { SubjectSelect, Prepare, WaitGuard, RepCountdown, RecordReach, RecordedPause, Finished }
     private Phase phase;
 
     private CalibrationProfile profile;
@@ -97,9 +113,14 @@ public class CalibrationManager : MonoBehaviour
     private string countdownLabel = "";
 
     private float holdTimer;
+    private float guardTimer;
     private Vector3 holdAnchorW;
     private Vector3 sumHand, sumTip, sumHead;
     private int sampleCount;
+
+    private float explorationTimer;
+    private float currentMaxMetric;
+    private CalibrationSample bestSample;
 
     private DirectionMeasurement currentDir;
     private int currentRep;
@@ -108,9 +129,16 @@ public class CalibrationManager : MonoBehaviour
     private bool currentUsesHead = false;
 
     private GameObject arrowObj;
+    private GameObject targetSphereInstance;
 
     void Start()
     {
+        if (HapticManager.savedDominantHand == DominantHand.Left)
+        {
+            if (leftHand != null) hand = leftHand;
+            if (leftSwordTip != null) swordTip = leftSwordTip;
+        }
+
         if (!ReferencesValid()) return;
 
         SubjectSession.InitializeOnce(subjectId);
@@ -129,12 +157,12 @@ public class CalibrationManager : MonoBehaviour
     {
         sequence = new List<Step>
         {
-            new Step { dir = FencingDirection.ForwardCentral, text = testoAvanti,   aim = new Vector3( 0,  0.5f, 1), showArrow = true,  placement = true,  useHead = false },
-            new Step { dir = FencingDirection.HighInside,     text = testoQuarta,   aim = new Vector3(-1,  1, 0), showArrow = true,  placement = true,  useHead = false },
-            new Step { dir = FencingDirection.HighOutside,    text = testoSesta,    aim = new Vector3( 1,  1, 0), showArrow = true,  placement = true,  useHead = false },
-            new Step { dir = FencingDirection.LowOutside,     text = testoOttava,   aim = new Vector3( 1, -1, 0), showArrow = true,  placement = true,  useHead = false },
-            new Step { dir = FencingDirection.LowInside,      text = testoSettima,  aim = new Vector3(-1, -1, 0), showArrow = true,  placement = true,  useHead = false },
-            new Step { dir = FencingDirection.BackwardLean,   text = testoSchivata, aim = new Vector3( 0,  0,-1), showArrow = false, placement = false, useHead = true  },
+            new Step { dir = FencingDirection.ForwardCentral, text = forwardText,     aim = new Vector3( 0,  0.5f, 1), showArrow = true,  placement = true,  useHead = false, showTargetSphere = true  },
+            new Step { dir = FencingDirection.HighInside,     text = highInsideText,   aim = new Vector3(-1,  1, 0),    showArrow = true,  placement = true,  useHead = false, showTargetSphere = true  },
+            new Step { dir = FencingDirection.HighOutside,    text = highOutsideText,  aim = new Vector3( 1,  1, 0),    showArrow = true,  placement = true,  useHead = false, showTargetSphere = true  },
+            new Step { dir = FencingDirection.LowOutside,     text = lowOutsideText,   aim = new Vector3( 1, -1, 0),    showArrow = true,  placement = true,  useHead = false, showTargetSphere = true  },
+            new Step { dir = FencingDirection.LowInside,      text = lowInsideText,    aim = new Vector3(-1, -1, 0),    showArrow = true,  placement = true,  useHead = false, showTargetSphere = true  },
+            new Step { dir = FencingDirection.BackwardLean,   text = backText,         aim = new Vector3( 0,  0,-1),    showArrow = false, placement = false, useHead = true,  showTargetSphere = false },
         };
     }
 
@@ -149,6 +177,8 @@ public class CalibrationManager : MonoBehaviour
         countdownTimer = prepareSeconds;
 
         ShowArrow(false);
+        ShowTargetSphere(false, Vector3.zero);
+        if (mainMenuButton != null) mainMenuButton.SetActive(true);
         ShowSubjectPrompt();
     }
 
@@ -164,19 +194,20 @@ public class CalibrationManager : MonoBehaviour
 
         switch (phase)
         {
-            case Phase.Finished: break;
+            case Phase.Finished: UpdateFinished(); break;
             case Phase.SubjectSelect: UpdateSubjectSelect(); break;
             case Phase.Prepare: UpdatePrepare(); break;
+            case Phase.WaitGuard: DetectGuardHold(); break;
             case Phase.RepCountdown: UpdateRepCountdown(); break;
-            case Phase.WaitGuard:
-            case Phase.WaitExtension: DetectHold(); break;
+            case Phase.RecordReach: UpdateRecordReach(); break;
+            case Phase.RecordedPause: UpdateRecordedPause(); break;
         }
     }
 
     // Subject selection
     private void ShowSubjectPrompt()
     {
-        SetText(string.Format(testoSoggetto, SubjectSession.SubjectId));
+        SetText(string.Format(subjectText, SubjectSession.SubjectId));
     }
 
     private void UpdateSubjectSelect()
@@ -200,9 +231,11 @@ public class CalibrationManager : MonoBehaviour
             profile.subjectId = SubjectSession.SubjectId;
             Debug.Log("[Calibration] Subject confirmed: " + profile.subjectId);
 
+            if (mainMenuButton != null) mainMenuButton.SetActive(false);
+
             phase = Phase.Prepare;
             countdownTimer = prepareSeconds;
-            SetText(testoPreparati + "\n" + Mathf.CeilToInt(countdownTimer));
+            SetText(prepareText + "\n" + Mathf.CeilToInt(countdownTimer));
         }
     }
 
@@ -211,7 +244,7 @@ public class CalibrationManager : MonoBehaviour
     {
         countdownTimer -= Time.deltaTime;
         if (countdownTimer <= 0f) { BeginWaitGuard(); return; }
-        SetText(testoPreparati + "\n" + Mathf.CeilToInt(countdownTimer));
+        SetText(prepareText + "\n" + Mathf.CeilToInt(countdownTimer));
     }
 
     private void BeginWaitGuard()
@@ -219,37 +252,15 @@ public class CalibrationManager : MonoBehaviour
         phase = Phase.WaitGuard;
         currentUsesHead = false;
         ResetHold();
+        guardTimer = 0f;
         ShowArrow(false);
-        SetText(testoGuardia);
+        SetText(guardText);
     }
 
-    // Countdown before each extension
-    private void BeginRepCountdown()
+    private void DetectGuardHold()
     {
-        phase = Phase.RepCountdown;
-        countdownTimer = repCountdownSeconds;
-        countdownLabel = (currentRep == 0) ? testoPreparatiEstensione : testoTornaGuardia;
-        SetText(countdownLabel + "\n" + Mathf.CeilToInt(countdownTimer));
-    }
-
-    private void UpdateRepCountdown()
-    {
-        countdownTimer -= Time.deltaTime;
-        if (countdownTimer <= 0f) { BeginExtension(); return; }
-        SetText(countdownLabel + "\n" + Mathf.CeilToInt(countdownTimer));
-    }
-
-    private void BeginExtension()
-    {
-        phase = Phase.WaitExtension;
-        ResetHold();
-        SetText(currentInstruction);
-    }
-
-    // HOLD detection
-    private void DetectHold()
-    {
-        Vector3 trackW = currentUsesHead ? head.position : hand.position;
+        guardTimer += Time.deltaTime;
+        Vector3 trackW = hand.position;
 
         if (Vector3.Distance(trackW, holdAnchorW) < holdRadius)
         {
@@ -267,50 +278,111 @@ public class CalibrationManager : MonoBehaviour
             sampleCount = 0;
         }
 
-        if (holdTimer >= holdDuration && sampleCount > 0)
-            OnHoldConfirmed(sumHand / sampleCount, sumTip / sampleCount, sumHead / sampleCount);
-    }
-
-    private void OnHoldConfirmed(Vector3 avgHandW, Vector3 avgTipW, Vector3 avgHeadW)
-    {
-        if (phase == Phase.WaitGuard)
+        if ((holdTimer >= holdDuration && sampleCount > 0) || (guardTimer >= 5.0f && sampleCount > 0))
         {
             CaptureGuard();
             StartStep(0);
-            return;
+        }
+    }
+
+    private void BeginRepCountdown()
+    {
+        phase = Phase.RepCountdown;
+        countdownTimer = repCountdownSeconds;
+        countdownLabel = (currentStepIndex == 0) ? prepareExtensionText : returnToGuardText;
+        SetText(countdownLabel + "\n" + Mathf.CeilToInt(countdownTimer));
+    }
+
+    private void UpdateRepCountdown()
+    {
+        countdownTimer -= Time.deltaTime;
+        if (countdownTimer <= 0f) { BeginRecordReach(); return; }
+        SetText(countdownLabel + "\n" + Mathf.CeilToInt(countdownTimer));
+    }
+
+    private void BeginRecordReach()
+    {
+        phase = Phase.RecordReach;
+        explorationTimer = explorationDuration;
+        currentMaxMetric = -9999f;
+        bestSample = null;
+    }
+
+    private void UpdateRecordReach()
+    {
+        explorationTimer -= Time.deltaTime;
+
+        Vector3 handLocal = ToReferenceLocal(hand.position);
+        Vector3 tipLocal = ToReferenceLocal(swordTip.position);
+        Vector3 headLocal = ToReferenceLocal(head.position);
+
+        float currentMetric;
+        if (currentUsesHead)
+        {
+            currentMetric = -headLocal.z;
+        }
+        else
+        {
+            currentMetric = tipLocal.magnitude;
         }
 
-        if (phase == Phase.WaitExtension)
+        bool isPlausible = currentUsesHead ? (currentMetric < 1.2f) : (currentMetric < 3.0f);
+
+        if (isPlausible && (bestSample == null || currentMetric > currentMaxMetric))
         {
-            bool valid;
-            if (currentUsesHead)
+            currentMaxMetric = currentMetric;
+            bestSample = new CalibrationSample
             {
-                Vector3 headLocal = ToReferenceLocal(avgHeadW);
-                valid = (-headLocal.z) >= minBackwardLean;
-            }
-            else
+                handLocal = handLocal,
+                tipLocal = tipLocal,
+                headLocal = headLocal,
+                tSeconds = Time.time
+            };
+        }
+
+        int secondsLeft = Mathf.CeilToInt(Mathf.Max(0f, explorationTimer));
+        float displayPeak = Mathf.Max(0f, currentMaxMetric);
+        SetText(string.Format("{0}\nTime: {1}s | Max: {2:0.00} m", currentInstruction, secondsLeft, displayPeak));
+
+        if (explorationTimer <= 0f)
+        {
+            FinishRecordReach();
+        }
+    }
+
+    private void FinishRecordReach()
+    {
+        if (bestSample == null)
+        {
+            bestSample = new CalibrationSample
             {
-                float ext = Vector3.Distance(avgHandW, profile.referenceHandPosition);
-                valid = ext >= minReachDistance;
-            }
-            if (!valid) { ResetHold(); return; }
+                handLocal = ToReferenceLocal(hand.position),
+                tipLocal = ToReferenceLocal(swordTip.position),
+                headLocal = ToReferenceLocal(head.position),
+                tSeconds = Time.time
+            };
+            currentMaxMetric = currentUsesHead ? -bestSample.headLocal.z : bestSample.tipLocal.magnitude;
+        }
 
-            CalibrationSample s = new CalibrationSample();
-            s.handLocal = ToReferenceLocal(avgHandW);
-            s.tipLocal = ToReferenceLocal(avgTipW);
-            s.headLocal = ToReferenceLocal(avgHeadW);
-            s.tSeconds = Time.time;
-            currentDir.repetitions.Add(s);
-            currentRep++;
+        currentDir.repetitions.Add(bestSample);
+        currentRep++;
 
-            Debug.Log(string.Format("[Calibration] {0} — Rep {1}/{2} — tip: {3}  hand: {4}  head: {5}",
-                currentDir.direction, currentRep, repsPerDirection,
-                F(s.tipLocal), F(s.handLocal), F(s.headLocal)));
+        Debug.Log(string.Format("[Calibration] {0} — Max reach recorded: {1:0.000} m | tip: {2} hand: {3} head: {4}",
+            currentDir.direction, currentMaxMetric,
+            F(bestSample.tipLocal), F(bestSample.handLocal), F(bestSample.headLocal)));
 
-            SetText(testoRegistrato + " (" + currentRep + "/" + repsPerDirection + ")");
+        ShowTargetSphere(false, Vector3.zero);
+        phase = Phase.RecordedPause;
+        countdownTimer = recordedPauseSeconds;
+        SetText(string.Format("{0}\nMax reached: {1:0.00} m", recordedText, Mathf.Max(0f, currentMaxMetric)));
+    }
 
-            if (currentRep >= repsPerDirection) { NextStep(); return; }
-            BeginRepCountdown();
+    private void UpdateRecordedPause()
+    {
+        countdownTimer -= Time.deltaTime;
+        if (countdownTimer <= 0f)
+        {
+            NextStep();
         }
     }
 
@@ -331,6 +403,7 @@ public class CalibrationManager : MonoBehaviour
         profile.directions.Add(currentDir);
 
         ShowArrow(st.showArrow);
+        ShowTargetSphere(st.showTargetSphere, GetTargetPositionForDirection(st.dir));
         BeginRepCountdown();
     }
 
@@ -345,6 +418,7 @@ public class CalibrationManager : MonoBehaviour
     {
         phase = Phase.Finished;
         ShowArrow(false);
+        ShowTargetSphere(false, Vector3.zero);
 
         profile.ComputeMedians();
         CalibrationProfileStore.Save(profile);
@@ -362,7 +436,17 @@ public class CalibrationManager : MonoBehaviour
         summary += "Saved in: " + CalibrationProfileStore.FullPath();
         Debug.Log(summary);
 
-        SetText(testoFine);
+        SetText(finishedText);
+        countdownTimer = finishedPauseSeconds;
+    }
+
+    private void UpdateFinished()
+    {
+        countdownTimer -= Time.deltaTime;
+        if (countdownTimer <= 0f)
+        {
+            RestartCalibration();
+        }
     }
 
     // Guard
@@ -476,6 +560,57 @@ public class CalibrationManager : MonoBehaviour
         arrowObj.transform.localScale = Vector3.one * arrowScale;
     }
 
+    private Vector3 GetTargetPositionForDirection(FencingDirection dir)
+    {
+        switch (dir)
+        {
+            case FencingDirection.ForwardCentral: return targetForwardCentral;
+            case FencingDirection.HighInside:     return targetHighInside;
+            case FencingDirection.HighOutside:    return targetHighOutside;
+            case FencingDirection.LowInside:      return targetLowInside;
+            case FencingDirection.LowOutside:     return targetLowOutside;
+            default:                              return Vector3.zero;
+        }
+    }
+
+    private void ShowTargetSphere(bool show, Vector3 targetPos)
+    {
+        if (targetSpherePrefab == null)
+        {
+            if (targetSphereInstance != null) targetSphereInstance.SetActive(false);
+            return;
+        }
+
+        if (targetSphereInstance == null)
+        {
+            targetSphereInstance = Instantiate(targetSpherePrefab);
+            targetSphereInstance.name = "CalibrationTargetSphere";
+        }
+
+        if (!show)
+        {
+            targetSphereInstance.SetActive(false);
+            return;
+        }
+
+        Vector3 origin = guardCaptured ? profile.referenceHeadPosition : (head != null ? head.position : Vector3.zero);
+        Quaternion rot = guardCaptured ? profile.referenceHeadRotation : (head != null ? Quaternion.Euler(0, head.eulerAngles.y, 0) : Quaternion.identity);
+        Vector3 fwd = rot * Vector3.forward;
+        Vector3 right = rot * Vector3.right;
+
+        Vector3 worldPos = new Vector3(origin.x, 0f, origin.z) + right * targetPos.x + fwd * targetPos.z + Vector3.up * targetPos.y;
+        targetSphereInstance.transform.position = worldPos;
+        targetSphereInstance.SetActive(true);
+    }
+
+    void OnDestroy()
+    {
+        if (targetSphereInstance != null)
+        {
+            Destroy(targetSphereInstance);
+        }
+    }
+
     // Utility
     private void ResetHold()
     {
@@ -487,14 +622,14 @@ public class CalibrationManager : MonoBehaviour
 
     private void SetText(string t)
     {
-        if (istruzioniText == null) return;
+        if (instructionsText == null) return;
 
         // During the whole calibration keep the active subject visible, so the
         // operator notices immediately if it was not changed between participants.
         if (showSubjectInText && phase != Phase.SubjectSelect)
-            istruzioniText.text = "[" + SubjectSession.SubjectId + "]   " + t;
+            instructionsText.text = "[" + SubjectSession.SubjectId + "]   " + t;
         else
-            istruzioniText.text = t;
+            instructionsText.text = t;
     }
 
     private bool ReferencesValid()
@@ -504,8 +639,8 @@ public class CalibrationManager : MonoBehaviour
             Debug.LogError("[Calibration] Missing references: assign Head, Hand, Sword Tip in the Inspector.");
             return false;
         }
-        if (istruzioniText == null)
-            Debug.LogWarning("[Calibration] IstruzioniText not assigned (the flow works anyway).");
+        if (instructionsText == null)
+            Debug.LogWarning("[Calibration] InstructionsText not assigned (the flow works anyway).");
         return true;
     }
 
