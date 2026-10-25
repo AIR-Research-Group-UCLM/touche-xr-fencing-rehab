@@ -57,7 +57,7 @@ public class GhostRecorder : MiniGameBase
 
         if (HapticManager.instance != null)
         {
-            HapticManager.instance.TriggerVibration(0.5f, 0.5f, 0.2f);
+            HapticManager.instance.TriggerRecordingStart();
         }
 
         StartCoroutine(RecordRoutine());
@@ -79,7 +79,7 @@ public class GhostRecorder : MiniGameBase
 
         if (HapticManager.instance != null)
         {
-            HapticManager.instance.TriggerVibration(0.5f, 0.5f, 0.5f);
+            HapticManager.instance.TriggerRecordingEnd();
         }
 
         string defaultName = "GhostRecord_" + DateTime.Now.ToString("yyyyMMdd_HHmmss");

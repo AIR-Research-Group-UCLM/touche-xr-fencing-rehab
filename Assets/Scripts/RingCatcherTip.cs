@@ -22,7 +22,10 @@ public class RingCatcherTip : MonoBehaviour
                         RingCatchMetricsTracker.instance.OnRingCaught(transform.position);
                     }
 
-                    HapticManager.instance.TriggerVibration(0.6f, 0.8f, 0.15f, OVRInput.Controller.RTouch);
+                    if (HapticManager.instance != null)
+                    {
+                        HapticManager.instance.TriggerRingCaught();
+                    }
                     AudioSource.PlayClipAtPoint(catchedSound, transform.position);
                 }
             }

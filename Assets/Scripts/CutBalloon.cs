@@ -6,7 +6,6 @@ public class CutBalloon : MonoBehaviour
     public Transform playerHead; 
     public float recoveryDistance = 0.4f; 
     public AudioClip readySound;
-    public OVRInput.Controller swordController = OVRInput.Controller.RTouch;
     
     private AudioSource audioSource;
     public AudioClip popSound;
@@ -46,7 +45,10 @@ public class CutBalloon : MonoBehaviour
                 {
                     audioSource.PlayOneShot(readySound);
                 }
-                HapticManager.instance.TriggerVibration(0.3f, 0.5f, 0.2f, swordController);
+                if (HapticManager.instance != null)
+                {
+                    HapticManager.instance.TriggerWeaponReload();
+                }
 
                 if (BalloonMetricsTracker.instance != null)
                 {
@@ -82,7 +84,10 @@ public class CutBalloon : MonoBehaviour
                 BalloonMetricsTracker.instance.OnWeaponDisarmed();
             }
 
-            HapticManager.instance.TriggerVibration(1f, 1f, 0.1f, swordController);
+            if (HapticManager.instance != null)
+            {
+                HapticManager.instance.TriggerBalloonPop();
+            }
         }
     }
 

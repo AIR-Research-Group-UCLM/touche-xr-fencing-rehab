@@ -43,8 +43,7 @@ public class PlayerHitbox : MonoBehaviour
 
         if (HapticManager.instance != null)
         {
-            HapticManager.instance.TriggerVibration(1f, 1f, 0.4f, OVRInput.Controller.RTouch);
-            HapticManager.instance.TriggerVibration(1f, 1f, 0.4f, OVRInput.Controller.LTouch);
+            HapticManager.instance.TriggerPlayerHit();
         }
 
         if (TrainingMetricsTracker.instance != null)
