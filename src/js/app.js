@@ -178,7 +178,7 @@ export const App = {
             switch (AppState.currentPlane) {
                 case 'xy': x = px; y = py; break;
                 case 'xz': x = px; y = pz; break;
-                case 'yz': x = py; y = pz; break;
+                case 'yz': x = pz; y = py; break;
             }
             Plotly.restyle('scatterChart', { x: [[x]], y: [[y]] }, [1]);
         } else {

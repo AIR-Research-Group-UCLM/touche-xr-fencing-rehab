@@ -20,7 +20,7 @@ export const Charts = {
         switch (AppState.currentPlane) {
             case 'xy': xData = positions.map(p => p.x); yData = positions.map(p => p.y); xLabel = 'X'; yLabel = 'Y'; break;
             case 'xz': xData = positions.map(p => p.x); yData = positions.map(p => p.z); xLabel = 'X'; yLabel = 'Z'; break;
-            case 'yz': xData = positions.map(p => p.y); yData = positions.map(p => p.z); xLabel = 'Y'; yLabel = 'Z'; break;
+            case 'yz': xData = positions.map(p => p.z); yData = positions.map(p => p.y); xLabel = 'Z'; yLabel = 'Y'; break;
         }
 
         const colors = positions.map((_, i) => `rgba(${Math.floor(25 + (i / positions.length) * 230)}, ${Math.floor(102 + (i / positions.length) * 153)}, 230, 0.6)`);
@@ -36,7 +36,7 @@ export const Charts = {
             const p = positions[AppState.selectedFrameIndex];
             if (AppState.currentPlane === 'xy') { traceHigh.x = [p.x]; traceHigh.y = [p.y]; }
             else if (AppState.currentPlane === 'xz') { traceHigh.x = [p.x]; traceHigh.y = [p.z]; }
-            else { traceHigh.x = [p.y]; traceHigh.y = [p.z]; }
+            else { traceHigh.x = [p.z]; traceHigh.y = [p.y]; }
         }
 
         const layout = {
