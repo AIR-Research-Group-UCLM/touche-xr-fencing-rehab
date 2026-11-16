@@ -9,13 +9,14 @@
     --bg0: #070A12;
     --primary-color: #5482FF;
     --secondary-color: #BE64FF;
-    --accent-color: #a2ff9f;
+    --tertiary-color: #b4d2ff;
+    --accent-color: #dfd8ff;
     --stroke: rgba(255, 255, 255, .14);
     --text-primary: rgba(255, 255, 255, .92);
     --text-secondary: rgba(255, 255, 255, .70);
     --text-muted: rgba(255, 255, 255, .55);
     --card-bg: rgba(255, 255, 255, .06);
-    --radius: 14px;
+    --radius: 0px;
 }
 
 body {
@@ -73,7 +74,7 @@ body {
 
 .badge-tag {
     padding: 0.2rem 0.55rem;
-    border-radius: 20px;
+    border-radius: 0;
     font-size: 0.7rem;
     font-weight: 600;
     letter-spacing: 0.5px;
@@ -101,7 +102,7 @@ body {
 .badge-tag.hand {
     background: rgba(60, 255, 200, 0.2);
     border: 1px solid rgba(60, 255, 200, 0.4);
-    color: var(--accent-color);
+    color: #40ffb6c5;
 }
 
 /* --- UPLOAD OVERLAY --- */
@@ -148,7 +149,7 @@ input[type="file"] {
     margin-bottom: 1.5rem;
     background: rgba(0, 0, 0, 0.2);
     padding: 0.5rem;
-    border-radius: 50px;
+    border-radius: 0;
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -171,7 +172,7 @@ input[type="file"] {
     width: 14px;
     height: 14px;
     border: 2px solid var(--text-muted);
-    border-radius: 50%;
+    border-radius: 0;
     margin-right: 4px;
     display: inline-block;
     position: relative;
@@ -189,7 +190,7 @@ input[type="file"] {
     width: 6px;
     height: 6px;
     background: var(--accent-color);
-    border-radius: 50%;
+    border-radius: 0;
 }
 
 .mode-label input:checked+span {
@@ -222,7 +223,7 @@ input[type="file"] {
     background: linear-gradient(135deg, #9D50BB 0%, #6E48AA 100%);
     backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 50px;
+    border-radius: 0;
     padding: 0.5rem;
     color: white;
     font-size: 0.75rem;
@@ -272,7 +273,7 @@ input[type="file"] {
 .control-group {
     background: rgba(0, 0, 0, 0.3);
     padding: 0.5rem;
-    border-radius: 8px;
+    border-radius: 0;
     border: 1px solid rgba(255, 255, 255, 0.1);
     margin-bottom: 0.25rem;
     flex-shrink: 0;
@@ -294,7 +295,7 @@ input[type="file"] {
     color: white;
     width: 28px;
     height: 28px;
-    border-radius: 50%;
+    border-radius: 0;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -319,7 +320,7 @@ input[type="range"].playback-slider {
     -webkit-appearance: none;
     width: 100%;
     height: 8px;
-    border-radius: 4px;
+    border-radius: 0;
     background: rgba(255, 255, 255, 0.15);
     outline: none;
     cursor: pointer;
@@ -330,10 +331,10 @@ input[type="range"].playback-slider::-webkit-slider-thumb {
     appearance: none;
     width: 18px;
     height: 18px;
-    border-radius: 50%;
-    background: var(--accent-color);
+    border-radius: 0;
+    background: var(--secondary-color);
     border: 2px solid #fff;
-    box-shadow: 0 0 10px rgba(60, 255, 200, 0.5);
+    box-shadow: 0 0 10px var(--secondary-color);
     margin-top: 0px;
     transition: transform 0.1s;
 }
@@ -389,7 +390,7 @@ input[type="range"].roi-slider {
     -webkit-appearance: none;
     width: 100%;
     height: 5px;
-    border-radius: 3px;
+    border-radius: 0;
     background: rgba(255, 255, 255, 0.1);
     outline: none;
     cursor: pointer;
@@ -400,7 +401,7 @@ input[type="range"].roi-slider::-webkit-slider-thumb {
     appearance: none;
     width: 14px;
     height: 14px;
-    border-radius: 50%;
+    border-radius: 0;
     background: var(--secondary-color);
     border: 2px solid white;
 }
@@ -454,6 +455,16 @@ input[type="range"].roi-slider::-webkit-slider-thumb {
     flex-shrink: 0;
 }
 
+.panel-title2 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--tertiary-color);
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+    padding-bottom: 0.25rem;
+    margin-bottom: 0.25rem;
+    flex-shrink: 0;
+}
+
 /* COMPACT TABLES */
 .table-wrapper {
     flex: 0 1 auto;
@@ -462,7 +473,7 @@ input[type="range"].roi-slider::-webkit-slider-thumb {
     min-height: 60px;
     overflow-y: auto;
     background: rgba(0, 0, 0, .2);
-    border-radius: 8px;
+    border-radius: 0;
     margin-bottom: 0.25rem;
     scroll-behavior: auto;
 }
@@ -511,7 +522,7 @@ td {
     justify-content: space-between;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
+    border-radius: 0;
     padding: 0.25rem 0.4rem;
 }
 
@@ -521,7 +532,7 @@ td {
     color: var(--text-primary);
     width: 22px;
     height: 22px;
-    border-radius: 50%;
+    border-radius: 0;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -563,7 +574,7 @@ td {
     font-weight: 600;
     background: rgba(255, 255, 255, 0.08);
     padding: 1px 5px;
-    border-radius: 10px;
+    border-radius: 0;
 }
 
 .metrics-slider-dots {
@@ -577,7 +588,7 @@ td {
 .metrics-slider-dot {
     width: 6px;
     height: 6px;
-    border-radius: 50%;
+    border-radius: 0;
     background: rgba(255, 255, 255, 0.2);
     cursor: pointer;
     transition: all 0.2s ease;
@@ -608,7 +619,7 @@ td {
 .metric-card {
     background: rgba(255, 255, 255, .03);
     border: 1px solid rgba(255, 255, 255, .1);
-    border-radius: 8px;
+    border-radius: 0;
     padding: 0.4rem;
     text-align: left;
     display: flex;
@@ -644,7 +655,7 @@ td {
     border: 1px solid rgba(255, 255, 255, 0.2);
     color: var(--accent-color);
     padding: 0.7rem;
-    border-radius: 8px;
+    border-radius: 0;
     margin-top: 0.5rem;
     cursor: pointer;
     font-weight: 600;
@@ -661,7 +672,7 @@ td {
 
 /* POLAR INFO ICON */
 .polar-info-icon {
-    color: var(--accent-color);
+    color: var(--tertiary-color);
     font-size: 0.95rem;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -672,7 +683,7 @@ td {
     opacity: 1;
     color: #ffffff;
     transform: scale(1.2);
-    text-shadow: 0 0 8px var(--accent-color);
+    text-shadow: 0 0 8px var(--tertiary-color);
 }
 
 /* MODAL */
@@ -690,12 +701,12 @@ td {
 
 .modal-content {
     background: #0B1020;
-    border: 1px solid var(--accent-color);
+    border: 1px solid var(--tertiary-color);
     margin: 5% auto;
     padding: 2rem;
     width: 80%;
     max-width: 800px;
-    border-radius: 14px;
+    border-radius: 0;
     position: relative;
     max-height: 80vh;
     overflow-y: auto;
@@ -716,7 +727,7 @@ td {
 }
 
 .modal h2 {
-    color: var(--accent-color);
+    color: var(--tertiary-color);
     margin-bottom: 1.5rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     padding-bottom: 0.5rem;
@@ -763,7 +774,7 @@ td {
 
 .sub-chart {
     background: rgba(0, 0, 0, 0.2);
-    border-radius: 8px;
+    border-radius: 0;
     border: 1px solid rgba(255, 255, 255, 0.05);
     padding: 0.5rem;
     display: flex;
@@ -783,7 +794,7 @@ td {
     appearance: none;
     background: linear-gradient(135deg, #9D50BB 0%, #6E48AA 100%);
     border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 50px;
+    border-radius: 0;
     padding: 0.4rem 1.2rem;
     color: white;
     font-size: 0.8rem;
@@ -824,7 +835,7 @@ td {
 
 ::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, 0.2);
-    border-radius: 3px;
+    border-radius: 0;
 }
 
 ::-webkit-scrollbar-thumb:hover {

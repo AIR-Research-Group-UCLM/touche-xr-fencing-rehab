@@ -163,7 +163,7 @@ export const METRIC_DEFINITIONS = [
         gameModes: ['Balloons'],
         label: 'Goal',
         value: (m) => m.balloonsObjective
-            ? `<span style="color: var(--accent-color);">Reached</span>`
+            ? `<span style="color: rgba(9, 255, 0, 1);">Reached</span>`
             : `<span style="color: #f87171;">Not reached</span>`
     },
 
@@ -236,7 +236,7 @@ export const METRIC_DEFINITIONS = [
         gameModes: ['Rings'],
         label: 'Goal',
         value: (m) => m.ringsObjective
-            ? `<span style="color: var(--accent-color);">Reached</span>`
+            ? `<span style="color: rgba(9, 255, 0, 1);">Reached</span>`
             : `<span style="color: #f87171;">Not reached</span>`
     },
 
@@ -327,7 +327,7 @@ export const METRIC_DEFINITIONS = [
         gameModes: ['RingCatch'],
         label: 'Goal',
         value: (m) => m.rcObjective
-            ? `<span style="color: var(--accent-color);">Reached</span>`
+            ? `<span style="color: rgba(9, 255, 0, 1);">Reached</span>`
             : `<span style="color: #f87171;">Not reached</span>`
     },
 

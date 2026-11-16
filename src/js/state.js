@@ -1,9 +1,9 @@
 export const Config = {
-    TORTUOSITY_WINDOW_S: 0.5,    // seconds
-    TORTUOSITY_MIN_CHORD: 0.02,  // metres moved within the window to count it
+    TORTUOSITY_WINDOW_S: 0.5,
+    TORTUOSITY_MIN_CHORD: 0.02,
     DISPLAY_LIMIT: 1500,
     VELOCITY_SMOOTHING: 2,
-    PLAYBACK_RATE: 1, // 1 = real time, 2 = double speed...
+    PLAYBACK_RATE: 1,
     COLORS: {
         X: '#ef4444',
         Y: '#22c55e',
@@ -15,13 +15,13 @@ export const Config = {
 export const AppState = {
     csvData: [],
     allFrames: [],
-    times: [], // seconds relative to the first sample
+    times: [],
     currentView: 'head',
     activeHand: 'RightHand',
     handLabel: 'right hand',
 
-    subjectId: null, // e.g. 'S06'
-    gameMode: null, // e.g. 'Balloons', 'Rings', 'RingCatch', 'Training'
+    subjectId: null,
+    gameMode: null,
     difficulty: null,
     fileName: '',
     currentMetricsSlide: 0,

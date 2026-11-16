@@ -2,7 +2,6 @@ import { Config, AppState } from './state.js';
 import { App } from './app.js';
 
 export const Playback = {
-    // Wall-clock reference used to map real elapsed time to session time
     _wallStart: 0,
     _sessionStart: 0,
     _lastIdx: -1,

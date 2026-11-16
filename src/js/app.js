@@ -45,7 +45,6 @@ export const App = {
 
     parseCSV: (text) => {
         const lines = text.trim().split('\n').filter(line => line.trim());
-        // Strip a possible UTF-8 BOM so the first header is always 'Time'
         const headers = lines[0].replace(/^\uFEFF/, '').split(',').map(h => h.trim());
         AppState.allFrames = [];
         AppState.times = [];
@@ -56,12 +55,10 @@ export const App = {
             return row;
         });
 
-        // Unity's Time.time counts from application start, not from game start.
-        // Normalise so the session starts at t = 0 s.
         const t0 = AppState.csvData.length ? parseFloat(AppState.csvData[0]['Time']) || 0 : 0;
         AppState.csvData.forEach((row, i) => {
             let t = parseFloat(row['Time']);
-            if (isNaN(t)) t = i > 0 ? AppState.times[i - 1] + t0 : t0; // keep monotonic on bad rows
+            if (isNaN(t)) t = i > 0 ? AppState.times[i - 1] + t0 : t0;
             const rel = t - t0;
             AppState.times.push(rel);
             AppState.allFrames.push(rel.toFixed(2));

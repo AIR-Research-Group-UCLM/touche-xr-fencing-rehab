@@ -94,7 +94,6 @@ export const MetricsEngine = {
     calculateBalloonsMetrics: (dataSlice) => {
         if (!dataSlice || dataSlice.length === 0) return null;
 
-        // Find last valid row with numeric data to prevent issues with trailing empty lines
         let lastValidRow = null;
         for (let i = dataSlice.length - 1; i >= 0; i--) {
             const row = dataSlice[i];
@@ -181,7 +180,6 @@ export const MetricsEngine = {
         const validRings = hits + misses;
         const hitRate = validRings > 0 ? (hits / validRings) * 100 : 0;
 
-        // Filter all RingImpactOffset > 0
         const offsets = [];
         for (let i = 0; i < dataSlice.length; i++) {
             const val = parseFloat(dataSlice[i]['RingImpactOffset']);
