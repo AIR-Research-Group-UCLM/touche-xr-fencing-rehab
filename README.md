@@ -46,7 +46,7 @@ This project is part of the Bachelor Dissertation *"Design and development of a 
 
 ---
 
-## Precompiled APK (Meta Quest 3)
+## Precompiled APK (Tested on Meta Quest 3)
 
 A ready-to-install `.apk` build for standalone Meta Quest 3 headsets is available in the [**Releases**](../../releases) section of this repository.
 
