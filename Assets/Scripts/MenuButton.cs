@@ -33,12 +33,6 @@ public class MenuButton : MonoBehaviour
     public string activatorName = "";
     private float cooldownDuration = 0.6f;
 
-
-    // [Header("Visibility")]
-    // [Tooltip("If active, the button is hidden until a valid calibration exists for this session.")]
-    // public bool showOnlyAfterCalibration = false;
-    // public float appearDelay = 1f;
-
     [Header("Safety & Calibration")]
     [Tooltip("If active, the button won't work unless there is a valid calibration for this session.")]
     public bool requiresCalibration = false;
@@ -51,7 +45,7 @@ public class MenuButton : MonoBehaviour
     private static float globalLastHitTime = 0f;
     private Coroutine messageRoutine;
 
-    // --- Internal State ---
+    // Internal State
     private Renderer rend;
     private Collider col;
     private bool visible = true;
@@ -62,31 +56,6 @@ public class MenuButton : MonoBehaviour
         rend = GetComponentInChildren<Renderer>();
         col = GetComponent<Collider>();
     }
-
-    // void Start()
-    // {
-    //     if (showOnlyAfterCalibration)
-    //     {
-    //         SetVisible(false);
-    //     }
-    // }
-
-    // void Update()
-    // {
-    //     if (showOnlyAfterCalibration && !visible)
-    //     {
-    //         if (CalibrationSession.IsValidForThisSession())
-    //         {
-    //             if (readySince < 0f) readySince = Time.time;
-    //             if (Time.time - readySince >= appearDelay)
-    //                 SetVisible(true);
-    //         }
-    //         else
-    //         {
-    //             readySince = -1f;
-    //         }
-    //     }
-    // }
 
     void OnTriggerEnter(Collider other)
     {

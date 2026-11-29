@@ -65,7 +65,6 @@ public class RingSpawner : MonoBehaviour
             return;
         }
 
-        // We check the 4 corners to find the maximum lateral reach for this subject.
         FencingDirection[] corners = { 
             FencingDirection.HighInside, 
             FencingDirection.HighOutside, 
@@ -182,7 +181,6 @@ public class RingSpawner : MonoBehaviour
 
     private Vector3 ComputeSpawnPosition(out Vector3 forwardDir)
     {
-        // Calculate lateral offset using their calibrated bounds and current difficulty
         float minBoundX = currentMinX * reachPercent;
         float maxBoundX = currentMaxX * reachPercent;
         float randomX = Random.Range(minBoundX, maxBoundX);

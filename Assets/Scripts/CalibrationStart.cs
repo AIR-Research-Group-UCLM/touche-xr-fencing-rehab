@@ -46,7 +46,6 @@ public class CalibrationStart : MonoBehaviour
         countdownText.text = "GO!";
         yield return new WaitForSeconds(1f);
 
-        // SCENE CHANGE HERE
         SceneManager.LoadScene("Calibration");
     }
 }

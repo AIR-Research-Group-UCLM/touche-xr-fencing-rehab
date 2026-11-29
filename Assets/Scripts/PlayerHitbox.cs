@@ -5,17 +5,14 @@ public class PlayerHitbox : MonoBehaviour
 {
     [Header("Hit Settings")]
     public AudioClip hitSound;
-    public float cooldown = 1.0f; // Segundos de invulnerabilidad tras un golpe
+    public float cooldown = 1.0f;
     
     private float lastHitTime = 0f;
 
     void OnTriggerEnter(Collider other)
     {
-        // Evitamos que sume 50 toques en un segundo
         if (Time.time - lastHitTime < cooldown) return;
 
-        // Comprobamos si lo que nos ha atravesado es la espada fantasma.
-        // Dado que configuramos la matriz de colisiones para que esté en su propia capa:
         if (LayerMask.LayerToName(other.gameObject.layer) == "GhostSword")
         {
             RegisterHit();
@@ -28,11 +25,9 @@ public class PlayerHitbox : MonoBehaviour
         
         if (ScoreManager.instance != null)
         {
-            // Reutilizamos AddPoint que suma +1
             ScoreManager.instance.AddPoint();
             ScoreManager.instance.ChangeState("HIT!", Color.red);
             
-            // Volvemos a "FIGHT!" tras el periodo de gracia
             StartCoroutine(ResetStateRoutine());
         }
 
