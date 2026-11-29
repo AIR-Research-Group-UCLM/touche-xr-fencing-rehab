@@ -46,6 +46,21 @@ This project is part of the Bachelor Dissertation *"Design and development of a 
 
 ---
 
+## Precompiled APK (Meta Quest 3)
+
+A ready-to-install `.apk` build for standalone Meta Quest 3 headsets is available in the [**Releases**](../../releases) section of this repository.
+
+To install it on the headset (with Developer Mode enabled):
+
+1. Download the latest `.apk` from [Releases](../../releases).
+2. Connect the Meta Quest 3 via USB-C and install the package using **Meta Quest Developer Hub**, **SideQuest**, or via ADB:
+   ```bash
+   adb install -r FencingRehab.apk
+   ```
+3. Execute the app from the **Unknown Sources** section in the headset's App Library.
+
+---
+
 ## Getting Started
 
 1. Clone this repository and open the project folder with **Unity Hub** using the locked Unity version specified in `ProjectSettings/ProjectVersion.txt`.
