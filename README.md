@@ -1,12 +1,14 @@
-# Fencing Rehab. VR/MR Serious Game
+# Touché: Adapted Fencing Serious Game in VR/MR
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24832813.svg)](https://doi.org/10.5281/zenodo.24832813)
 
 Immersive Virtual Reality (VR) and Mixed Reality (MR) serious game based on adaptive fencing for upper-limb and trunk neurorehabilitation, developed in Unity for standalone **Meta Quest 3** headsets.
 
 This project is part of the Bachelor Dissertation *"Design and development of a serious virtual reality fencing game for upper limb rehabilitation with a web-based data analysis system"* (Escuela Superior de Informática, Universidad de Castilla-La Mancha, 2026).
 
-> **Related Repository — Kinematic Analysis Dashboard**
+> **Kinematic Analysis Dashboard (included in `dashboard/`)**
 > The session telemetry (`.csv`) exported by this application is analyzed locally in the companion web platform:
-> **[Fencing Rehab Web Dashboard](https://github.com/carloosnaranjo/TFG_Dashboard-Carlos-Naranjo-Calderon)**
+> **[Fencing Rehab Web Dashboard](dashboard/)**
 
 > **Demo Video**
 > A full walkthrough of the game mechanics and features is available on YouTube: [https://youtu.be/tJ-ksQkPziI](https://youtu.be/tJ-ksQkPziI)
@@ -90,7 +92,54 @@ During each session, the headset writes structured files to local storage:
 To inspect and evaluate recorded sessions:
 
 1. Extract the `.csv` files from the headset via USB.
-2. Open the **[Fencing Rehab Web Dashboard](https://github.com/carloosnaranjo/TFG_Dashboard-Carlos-Naranjo-Calderon)** and drag and drop the files for local, GDPR-compliant kinematic analysis.
+2. Open the **[Fencing Rehab Web Dashboard](dashboard/)** and drag and drop the files for local, GDPR-compliant kinematic analysis.
+
+---
+
+## Repository Structure
+
+This repository brings together everything needed to use, inspect and reproduce the Touché system:
+
+```text
+touche-xr-fencing-rehab/
+├── Assets/, ProjectSettings/        # Unity project of the VR/MR serious game (Meta Quest 3)
+├── dashboard/                       # Web dashboard for local kinematic analysis
+│   └── experimentation/             # Pilot study dataset (CC BY 4.0)
+│       ├── game_sessions/S02…S22/   # 66 kinematic CSV files (30 Hz)
+│       └── questionnaires/          # VRSQ, SEQ and SUS responses (.xlsx)
+├── LICENSE                          # MIT (source code)
+└── .zenodo.json                     # Zenodo archiving metadata
+```
+
+The web dashboard was originally developed in [carloosnaranjo/TFG_Dashboard-Carlos-Naranjo-Calderon](https://github.com/carloosnaranjo/TFG_Dashboard-Carlos-Naranjo-Calderon) and has been merged here (with its full commit history) so that the game, the analysis tool and the data are archived together. See `dashboard/README.md` for installation and usage.
+
+---
+
+## Pilot Study Dataset
+
+`dashboard/experimentation/` contains the pseudonymized data of the pilot study:
+
+- **Participants (N = 11, codes S02–S22):** 5 healthy subjects, 4 patients with shoulder musculoskeletal injuries, 1 wheelchair user with spinal cord injury and 1 participant with stroke sequelae.
+- **Protocol:** counterbalanced VR/MR crossover. Each participant played Balloons, Rings and Ring Catch (60 s each) in both modalities, at an individually assigned difficulty level.
+- **Kinematics:** 66 CSV files (11 participants × 3 minigames × 2 modalities, more than 95,000 frames) with head and hand position and orientation at 30 Hz plus game events. File names follow `Kinematics_{Subject}_{Minigame}_{Difficulty}_{Hand}_{VR|MR}.csv`.
+- **Questionnaires:** VRSQ (cybersickness, answered after each modality; the *exposure order* column indicates which modality was played first), SEQ (suitability for virtual rehabilitation) and SUS (dashboard usability, answered by one physiotherapist, coded T01).
+
+To protect participants' privacy, the files contain no names, diagnoses or session dates and times. The dataset is released under **CC BY 4.0** (see `dashboard/experimentation/LICENSE.md`).
+
+---
+
+## How to Cite
+
+If you use this software or the dataset, please cite the Zenodo record (this DOI always resolves to the latest version):
+
+> Naranjo Calderón, C., Albusac, J., & Herrera, V. (2026). *Touché: Adapted Fencing Serious Game in Virtual and Mixed Reality for Upper Limb Rehabilitation*. Zenodo. https://doi.org/10.5281/zenodo.24832813
+
+---
+
+## License
+
+- Source code (game and dashboard): **MIT** (`LICENSE`).
+- Pilot study dataset: **CC BY 4.0** (`dashboard/experimentation/LICENSE.md`).
 
 ---
 
