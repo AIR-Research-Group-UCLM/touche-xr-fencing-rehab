@@ -1,7 +1,7 @@
 {
   "title": "Touché: Adapted Fencing Serious Game in Virtual and Mixed Reality for Upper Limb Rehabilitation",
   "upload_type": "software",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Touché is a virtual reality (VR) and mixed reality (MR) serious game based on adapted fencing for upper-limb and trunk rehabilitation, developed in Unity for standalone Meta Quest 3 headsets. It includes a personalized range-of-motion calibration, four therapeutic minigames (Balloons, Rings, Ring Catch and Training), a button-free spatial interface operated with the sword, three difficulty levels and 30 Hz kinematic logging to CSV. The archive also contains the companion web dashboard for local, browser-based kinematic analysis (dashboard/) and the pseudonymized dataset of the pilot study (dashboard/experimentation/): 66 kinematic CSV files from 11 participants playing three minigames in VR and MR (counterbalanced crossover design), and the VRSQ, SEQ and SUS questionnaire responses. Source code is released under the MIT license and the dataset under CC BY 4.0.",
   "creators": [
     {

@@ -121,3 +121,5 @@ InitTestScene*.unity*
 *.csv
 *.html
 *.txt
+# Pilot study dataset (must be versioned)
+!dashboard/experimentation/game_sessions/**/*.csv
